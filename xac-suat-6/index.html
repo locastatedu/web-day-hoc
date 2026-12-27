@@ -1370,6 +1370,7 @@ input[type=checkbox],input[type=radio]{accent-color:#0D9488}
 .fml-w{display:block;width:max-content;margin:.35em 0}
 .wk-loc{text-decoration:none;background:#F0FDFA;color:#0F766E;border-color:#99F6E4}
 
+.qs-col .pct{position:relative;z-index:1;background:#fff;padding:0 4px;border-radius:4px}
 /* ===== rà soát 27/12/2026 ===== */
 .nw{white-space:nowrap}
 svg.gi{width:1.1em;height:1.1em;min-width:1.1em;flex-shrink:0;display:inline-block;vertical-align:-.18em}
@@ -1715,6 +1716,8 @@ function hbars(rows, opt = {}) {
   const max = Math.max(...rows.map((r) => r.v), 1e-9);
   return `<div class="bars">${rows.map((r) => `<div class="r"><span>${esc(r.l)}</span><span class="b${r.ev ? " ev" : ""}" style="width:${(100 * r.v) / max}%"></span><span class="v">${r.t != null ? esc(r.t) : vn(r.v, opt.d || 0)}</span></div>`).join("")}</div>`;
 }
+/* dấu = khi viết 3 chữ số thập phân là đúng, dấu ≈ khi đã làm tròn */
+const eq3 = (v) => (Math.abs(v * 1000 - Math.round(v * 1000)) < 1e-9 ? "=" : "≈");
 /* trục tuyến tính: giá trị lớn nhất tròn số, 2 – 4 khoảng chia đều nhau (100 → 0, 25, 50, 75, 100) */
 function axisLin(v) {
   for (let p = 1; ; p *= 10) for (const st of [1, 2, 2.5, 5]) { const d = st * p; if (d % 1) continue; const k = Math.ceil(v / d - 1e-9); if (k <= 4) return { max: Math.max(1, k) * d, ticks: Array.from({ length: Math.max(1, k) + 1 }, (_, i) => i * d) }; }
@@ -4602,7 +4605,7 @@ function mountSim(host, cfg0, opts = {}) {
     $("[data-xs]", host).textContent = n ? vn(k / n, 3) : "–";
     $("[data-pv]", host).innerHTML = mh(fr(Math.round(fav), Math.round(M.W)));
     $("[data-bars]", host).innerHTML = hbars(M.groups.map((g) => ({ l: c.kind === "dice" && +c.n === 2 ? "Tổng " + g : g, v: T[g], ev: ev.has(g), t: `${vn(T[g])} · ${n ? vn(T[g] / n, 2) : "–"}` })));
-    $("[data-explain]", host).innerHTML = `Sự kiện xảy ra k = ${vn(k)} lần trong n = ${vn(n)} lần → xác suất thực nghiệm ${n ? mh(fr(k, n, false)) + " ≈ " + vn(k / n, 3) : "chưa có"}. Khi n càng lớn, xác suất thực nghiệm càng ổn định quanh ${mh(fr(Math.round(fav), Math.round(M.W)))} ≈ ${vn(p, 3)}.`;
+    $("[data-explain]", host).innerHTML = `Sự kiện xảy ra k = ${vn(k)} lần trong n = ${vn(n)} lần → xác suất thực nghiệm ${n ? mh(fr(k, n, false)) + ` ${eq3(k / n)} ` + vn(k / n, 3) : "chưa có"}. Khi n càng lớn, xác suất thực nghiệm càng ổn định quanh ${mh(fr(Math.round(fav), Math.round(M.W)))} ≈ ${vn(p, 3)}.`;
     if (rebuildHist) hist = n ? [[n, k / n]] : [];
     const f = $("[data-fig]", host); if (f._draw) f._draw();
   }
@@ -4623,7 +4626,7 @@ function mountSlideLab(host, opt = {}) {
   let U = [];
   const regen = () => { const R = rng(st.seed); U = Array.from({ length: NMAX }, () => R()); };
   host.innerHTML = `<section class="box" data-zoom="Thí nghiệm thanh trượt"><h2 style="margin-top:0">${esc(opt.title || "Thí nghiệm thanh trượt: tung đồng xu, gieo xúc xắc")}</h2>
-    <p class="src" style="font-style:normal">Kéo thanh trượt để đổi số lần thử n (10 – 5 000) hoặc độ lệch của đồng xu; biểu đồ vẽ lại ngay. Bấm “Chạy tự động” để n tự tăng dần từ 10 đến 5 000. Cùng một dãy kết quả ngẫu nhiên nên có thể quan sát xác suất thực nghiệm ổn định dần khi n tăng.</p>
+    <p class="src" style="font-style:normal">Kéo thanh trượt để đổi số lần thử n (10 – 5 000) hoặc độ lệch của đồng xu; biểu đồ vẽ lại ngay. Bấm “Chạy tự động” để n tự tăng dần từ 10 đến 5 000. Cùng một dãy kết quả ngẫu nhiên nên có thể quan sát xác suất thực nghiệm ổn định dần khi n tăng.</p>
     <div class="slab"><div class="ctl">
       <div class="seg" role="group" aria-label="Chọn phép thử"><button type="button" data-k="coin">Tung đồng xu</button><button type="button" data-k="dice">Gieo xúc xắc</button></div>
       <div class="rng"><label for="${id}n">Số lần thử n <output id="${id}no" for="${id}n"></output></label><input type="range" id="${id}n" min="0" max="100" step="1"></div>
@@ -4665,7 +4668,7 @@ function mountSlideLab(host, opt = {}) {
     const rows = Object.keys(cnt).map((o) => ({ l: st.kind === "coin" ? (o === "N" ? "Mặt N" : "Mặt S") : `Mặt ${o}`, v: cnt[o], ev: isE(st.kind === "coin" ? o : +o), t: `${vn(cnt[o])} · ${vn(cnt[o] / n, 3)}` }));
     $("[data-bars]", host).innerHTML = hbars(rows);
     const diff = Math.abs(k / n - p);
-    $("[data-read]", host).innerHTML = `Sau <b>n = ${vn(n)}</b> lần thử, sự kiện xảy ra <b>${vn(k)}</b> lần; xác suất thực nghiệm ${mh(`{{${vn(k)}|${vn(n)}}}`)} ≈ <b>${vn(k / n, 3)}</b>, chênh lệch với mức ổn định là ${vn(diff, 3)}.` +
+    $("[data-read]", host).innerHTML = `Sau <b>n = ${vn(n)}</b> lần thử, sự kiện xảy ra <b>${vn(k)}</b> lần; xác suất thực nghiệm ${mh(`{{${vn(k)}|${vn(n)}}}`)} ${eq3(k / n)} <b>${vn(k / n, 3)}</b>, chênh lệch với mức ổn định là ${vn(diff, 3)}.` +
       (st.kind === "coin" && Math.abs(st.p - 0.5) > 1e-9 ? ` <b>Đồng xu không cân đối</b>: hai mặt không đồng khả năng nên không dùng được {{1|2}}; dữ liệu thu từ đồng xu này lệch về một phía – giống như dữ liệu huấn luyện bị lệch làm AI dự đoán sai.`.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m)) : "");
   }
   function sync() {
@@ -4678,7 +4681,7 @@ function mountSlideLab(host, opt = {}) {
     draw();
   }
   $$("[data-k]", host).forEach((b) => (b.onclick = () => { st.kind = b.dataset.k; sync(); }));
-  /* chạy tự động: n tăng dần theo từng nấc của thanh trượt (khoảng 14 giây cho cả thang 10 – 5 000) */
+  /* chạy tự động: n tăng dần theo từng nấc của thanh trượt (khoảng 14 giây cho cả thang 10 – 5 000) */
   let auto = 0, paused = false, v = 0;
   const autoBtn = $("[data-auto]", host);
   const label = () => { autoBtn.innerHTML = auto ? svgI("pause") + "Dừng" : svgI("play") + (paused ? "Tiếp tục" : st.n >= NMAX ? "Chạy lại từ n = 10" : "Chạy tự động"); autoBtn.setAttribute("aria-pressed", String(!!auto)); };
@@ -6344,7 +6347,7 @@ const LAB_ST = ([
     tips: ["Đánh số các viên bi cùng màu (Đ1, Đ2) để các kết quả đồng khả năng.", "So sánh số nhánh khi có hoàn lại và khi không hoàn lại.", "Chọn biến cố, đếm các kết quả được tô xanh rồi tính xác suất; rút 100 lần để kiểm chứng."] },
   { id: "monte", ten: "Mưa hạt Monte Carlo", sub: "Ước lượng số π và tỉ số diện tích bằng hạt rơi ngẫu nhiên.", g: [8, 9], ext: true, m: stMonte, c: ["#CCFBF1", "#99F6E4"],
     tips: ["Hạt rơi ngẫu nhiên, đều khắp hình vuông: tỉ lệ hạt rơi trong hình ≈ tỉ số diện tích.", "Hình tròn nội tiếp: tỉ số diện tích là π : 4, nên π ≈ 4 · (số hạt trong hình tròn) : (tổng số hạt).", "Nội dung mở rộng, dùng sau khi học diện tích hình tròn (Toán 9)."] },
-  { id: "slider", ten: "Thanh trượt n lần thử", sub: "Kéo n từ 10 đến 5 000: xác suất thực nghiệm ổn định dần khi n tăng.", lb: "Toán 8 · Mở rộng Toán 6", lv: "mr", nt: "Quan sát xác suất thực nghiệm ổn định dần khi n tăng", g: [6, 7, 8], m: (h) => mountSlideLab(h), c: ["#DBEAFE", "#BFDBFE"],
+  { id: "slider", ten: "Thanh trượt n lần thử", sub: "Kéo n từ 10 đến 5 000: xác suất thực nghiệm ổn định dần khi n tăng.", lb: "Toán 8 · Mở rộng Toán 6", lv: "mr", nt: "Quan sát xác suất thực nghiệm ổn định dần khi n tăng", g: [6, 7, 8], m: (h) => mountSlideLab(h), c: ["#DBEAFE", "#BFDBFE"],
     tips: ["Kéo n từ nhỏ đến lớn và hỏi: đường xác suất thực nghiệm thay đổi thế nào?", "Đổi độ lệch của đồng xu để thấy xác suất thực nghiệm ổn định quanh xác suất mới."] },
   { id: "cards", ten: "Rút thẻ 4 màu · Cao – Thấp", sub: "Rút một thẻ, đếm kết quả thuận lợi trên bảng 52 thẻ. Trò chơi Cao – Thấp: rút không trả lại.", g: [7, 8, 9], m: stCards, c: ["#DBEAFE", "#C7D2FE"],
     tips: ["Hỏi trước: rút được thẻ màu Xanh dương, thẻ số 1, thẻ có số lớn hơn 10 – biến cố nào dễ xảy ra nhất? Có biến cố nào không thể, chắc chắn không?", "Bảng 52 ô cho thấy các kết quả thuận lợi (viền xanh): đếm rồi lập tỉ số với 52 (Toán 8, Bài 31).", "Cao – Thấp: chia lớp hai đội thay nhau đoán; bật “Hiện xác suất” sau khi đội đã chọn để kiểm tra bằng cách đếm các thẻ còn lại – xác suất thay đổi sau mỗi thẻ vì rút không trả lại."] },
@@ -6384,7 +6387,7 @@ PAGES.mophong = (main) => {
   const pre3 = store.get("lab3d", null);
   let cur = pre3 ? "space3d" : store.get("labSt", "galton"), gf = 0, lvf = "all";
   if (!LAB_BY[cur]) cur = "galton";
-  main.innerHTML = `<div class="phead"><div><span class="eyebrow">Phòng mô phỏng · ${LAB_ST.length} trạm thí nghiệm</span><h1>Mô phỏng xác suất trên lớp</h1><p>Chọn một trạm, chiếu lên màn hình, cho cả lớp <b>dự đoán trước</b> rồi mới thực hiện. Máy tính làm được từ 1 đến 5 000 lần thử chỉ trong vài giây.</p></div></div>
+  main.innerHTML = `<div class="phead"><div><span class="eyebrow">Phòng mô phỏng · ${LAB_ST.length} trạm thí nghiệm</span><h1>Mô phỏng xác suất trên lớp</h1><p>Chọn một trạm, chiếu lên màn hình, cho cả lớp <b>dự đoán trước</b> rồi mới thực hiện. Máy tính làm được từ 1 đến 5 000 lần thử chỉ trong vài giây.</p></div></div>
     <div class="filt lab-lvf" role="group" aria-label="Lọc trạm theo mức độ"><button type="button" data-lvf="all" aria-pressed="true">Tất cả (${LAB_ST.length})</button><button type="button" data-lvf="chuan" aria-pressed="false">Đúng chuẩn Toán ${GRADE}</button><button type="button" data-lvf="mr" aria-pressed="false">Mở rộng / Lớp trên</button></div>
     <div class="labgrid" data-lg></div>
     <section class="box labstage" data-st></section>`;
