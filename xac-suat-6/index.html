@@ -1417,6 +1417,7 @@ td.dsc{text-align:center;width:56px}td.dsc input{margin:0;vertical-align:middle;
 .at dt{font-weight:700;color:#0F766E}.at dd{margin:0;min-width:0}.at dd>.src{display:block;margin-top:4px}
 .at-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.at-ctl select{width:auto;max-width:100%;min-height:42px;flex:0 1 300px;margin:0}
 .at textarea{width:100%;margin:6px 0 0;min-height:64px;font-size:15px}.at label:not(.sr){font-weight:600;margin:0}
+.at-q{display:block;color:#475569;margin-bottom:2px}.at .at-src{margin:8px 2px 0;font-style:normal;font-size:12.5px}
 .at-fig{height:190px;min-height:0}.noat .at{display:none}
 @media(max-width:760px){.ps-t{display:none}.ps-bar{padding:4px}.ps-bar ol{gap:2px}.ps-bar button{flex-direction:column;justify-content:flex-start;gap:4px;padding:6px 2px;font-size:12.5px;text-align:center;min-height:62px}.ps-bar small{display:none}.at dl>div{grid-template-columns:minmax(0,1fr)}.at>summary small{display:block;margin:0}.at-ctl .seg{flex:1 1 100%}.at-ctl select{flex:1 1 100%}}
 @media print{.pisa,.at:not([open]){display:none!important}}
@@ -6955,14 +6956,24 @@ function atInfo(x) {
   return { boi: `Tên phường ở ${P.ngan} là địa danh học sinh gặp hằng ngày. Dùng tên thật giúp các em hiểu “kết quả có thể” trước khi làm với số liệu lớn hơn.`, ng: "Xã hội",
     sk: [{ t: `Rút được thẻ phường ${ph[0]}`, p: 1 / ph.length, c: card(`rút được thẻ phường ${ph[0]}`) }, { t: "Rút được thẻ ghi tên một phường (chắc chắn xảy ra)", p: 1, c: card("rút được thẻ ghi tên một phường") }, { t: "Rút được thẻ ghi tên một xã (không thể xảy ra)", p: 0, c: card("rút được thẻ ghi tên một xã") }] };
 }
+/* mỗi bối cảnh chỉ nêu 1 – 2 kĩ năng thật sự dùng đến */
+const AT_KN = {
+  dvhc: "<b>Tư duy phản biện</b>: xét từng khẳng định là đúng hay sai và nêu lí do.",
+  phuong: "<b>Tư duy phản biện</b>: phân biệt điều chắc chắn, có thể và không thể xảy ra.",
+  mua: "<b>Giải quyết vấn đề</b>: dùng số liệu để chọn tháng phù hợp. <b>Phản tư</b>: xem lại lựa chọn khi thử nhiều lần hơn.",
+  hsg: "<b>Giao tiếp</b>: nói tỉ số bằng lời dễ hiểu. <b>Tư duy phản biện</b>: không kết luận vội từ một con số.",
+  claude: "<b>Giải quyết vấn đề</b>: tìm số liệu cần dùng trong đề rồi lập tỉ số.",
+};
 const atHTML = (x, i) => { const A = atInfo(x), t = x.at || (x.at = { e: 0, n: 100, lap: "", open: false, h: null });
   return `<details class="at" data-at="${i}"${t.open ? " open" : ""}><summary>${svgI("clip")}<span>Khung thiết kế nhiệm vụ thực tế <small>5 tiêu chí Authentic Task · dành cho giáo viên</small></span></summary><div class="at-b">
     <div class="at-tag"><span>PISA: <b>Sự không chắc chắn &amp; Dữ liệu</b></span><span>Bối cảnh ${A.ng}</span><span>SEA-PLM: Khả năng &amp; Dữ liệu, bối cảnh địa phương</span></div>
-    <dl><div><dt>Bối cảnh</dt><dd><i>Vì sao số liệu này đáng tìm hiểu?</i> ${esc(A.boi)}</dd></div>
-    <div><dt>Toán học</dt><dd>Trọng tâm Toán 6: sự kiện chắc chắn, không thể, có thể xảy ra; xác suất thực nghiệm <span class="nw">${mh("{{k|n}}")}</span>.</dd></div>
-    <div><dt>Quyết định</dt><dd>${A.sk.length ? `Học sinh tự chọn sự kiện và số lần thử n.<div class="at-ctl"><label class="sr" for="at${i}e">Sự kiện cần kiểm chứng, bài ${i + 1}</label><select id="at${i}e" data-ate>${A.sk.map((s, j) => `<option value="${j}"${j === t.e ? " selected" : ""}>${esc(s.t)}</option>`).join("")}</select><span class="seg" role="group" aria-label="Số lần thử n">${[20, 100, 1000].map((n) => `<button type="button" data-atn="${n}" aria-pressed="${n === t.n}">n = ${vn(n)}</button>`).join("")}</span><button type="button" class="btn sm pri" data-atr>${svgI("play")}Thử</button></div>` : "Học sinh tự chọn sự kiện và số lần thử n ở Phòng mô phỏng."}<span class="src" style="font-style:normal">Muốn đối chiếu, chọn địa phương khác ở đầu trang.</span></dd></div>
-    <div><dt>Lập luận</dt><dd><label for="at${i}l">Vì sao không nên kết luận vội chỉ từ ít lần thử?</label><textarea id="at${i}l" data-atl rows="2" maxlength="400" placeholder="Gợi ý: so sánh kết quả của vài lượt n = 20 với n = 1 000…">${esc(t.lap)}</textarea><span class="src" style="font-style:normal">Chỉ hiện trên trang này: không lưu, không gửi đi. Không ghi họ tên học sinh.</span></dd></div>
-    <div><dt>Bằng chứng</dt><dd>${A.sk.length ? `<div data-ato aria-live="polite"><span class="src" style="font-style:normal">Bấm “Thử” để có biểu đồ và câu diễn giải.</span></div>` : ""}<div class="at-ctl">${A.sk.length ? "" : `<a class="btn sm" href="#mophong">Mở Phòng mô phỏng</a>`}<button type="button" class="btn sm" data-atp>${svgI("doc")}Phiếu học tập A4 của bài</button></div></dd></div></dl></div></details>`; };
+    <dl><div><dt>Bối cảnh</dt><dd><i class="at-q">Vì sao vấn đề cần được giải quyết?</i>${esc(A.boi)}</dd></div>
+    <div><dt>Toán học</dt><dd><i class="at-q">Kiến thức và tư duy nào là trọng tâm?</i>Trọng tâm Toán 6: sự kiện chắc chắn, không thể, có thể xảy ra; xác suất thực nghiệm <span class="nw">${mh("{{k|n}}")}</span>.</dd></div>
+    <div><dt>Quyết định</dt><dd><i class="at-q">Học sinh được lựa chọn điều gì?</i>${A.sk.length ? `Học sinh tự chọn sự kiện và số lần thử n.<div class="at-ctl"><label class="sr" for="at${i}e">Sự kiện cần kiểm chứng, bài ${i + 1}</label><select id="at${i}e" data-ate>${A.sk.map((s, j) => `<option value="${j}"${j === t.e ? " selected" : ""}>${esc(s.t)}</option>`).join("")}</select><span class="seg" role="group" aria-label="Số lần thử n">${[20, 100, 1000].map((n) => `<button type="button" data-atn="${n}" aria-pressed="${n === t.n}">n = ${vn(n)}</button>`).join("")}</span><button type="button" class="btn sm pri" data-atr>${svgI("play")}Thử</button></div>` : "Học sinh tự chọn sự kiện và số lần thử n ở Phòng mô phỏng."}<span class="src" style="font-style:normal">Muốn đối chiếu, chọn địa phương khác ở đầu trang.</span></dd></div>
+    <div><dt>Lập luận</dt><dd><i class="at-q">Học sinh giải thích và kiểm chứng ra sao?</i><label for="at${i}l">Vì sao không nên kết luận vội chỉ từ ít lần thử?</label><textarea id="at${i}l" data-atl rows="2" maxlength="400" placeholder="Gợi ý: so sánh kết quả của vài lượt n = 20 với n = 1 000…">${esc(t.lap)}</textarea><span class="src" style="font-style:normal">Chỉ hiện trên trang này: không lưu, không gửi đi. Không ghi họ tên học sinh.</span></dd></div>
+    <div><dt>Bằng chứng</dt><dd><i class="at-q">Sản phẩm học tập nào thể hiện kết quả?</i>${A.sk.length ? "Biểu đồ mô phỏng và câu diễn giải bằng lời đời thường." : "Phiếu học tập và câu diễn giải bằng lời đời thường."}${A.sk.length ? `<div data-ato aria-live="polite"><span class="src" style="font-style:normal">Bấm “Thử” để có biểu đồ và câu diễn giải.</span></div>` : ""}<div class="at-ctl">${A.sk.length ? "" : `<a class="btn sm" href="#mophong">Mở Phòng mô phỏng</a>`}<button type="button" class="btn sm" data-atp>${svgI("doc")}Phiếu học tập A4 của bài</button></div></dd></div>
+    <div><dt>Kĩ năng</dt><dd>${AT_KN[x.claude ? "claude" : x.ctx] || AT_KN.phuong}</dd></div></dl>
+    <p class="src at-src">5 tiêu chí phân tích nhiệm vụ thực tế: theo webinar của VCTLI, TS. Nguyễn Phụ Hoàng Lân giới thiệu.</p></div></details>`; };
 function atBind(box, items) {
   $$("[data-at]", box).forEach((el) => { const x = items[+el.dataset.at], t = x.at, A = atInfo(x);
     el.ontoggle = () => { t.open = el.open; if (el.open && t.h) show(); };
