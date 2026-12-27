@@ -1392,6 +1392,34 @@ td.dsc{text-align:center;width:56px}td.dsc input{margin:0;vertical-align:middle;
 @media screen and (max-width:760px){.khbd table{table-layout:fixed}.ph2 .ph2-id{table-layout:fixed}}
 @media screen and (max-width:999px){main .actbar,main .ltab-row{margin-left:calc(-1 * max(2.2vw,12px));margin-right:calc(-1 * max(2.2vw,12px))}}
 #side.nohv .sn a:not([aria-current]):hover,#side.nohv .sls a:not([aria-current]):hover,#side.nohv .smore>summary:hover{background:transparent}
+
+/* ===== 4 bước PISA + khung nhiệm vụ thực tế ===== */
+.pisa{background:#fff;border:1px solid #E2E8F0;border-radius:12px;margin:0 0 14px;color:#0F172A}
+.ps-bar{display:flex;align-items:center;gap:10px;padding:6px 8px 6px 14px}.ps-t{font-size:13.5px;color:#0F766E;white-space:nowrap}
+.ps-bar ol{list-style:none;display:flex;flex:1;gap:4px;margin:0;padding:0;min-width:0}
+.ps-bar li{flex:1 1 0;min-width:0;margin:0;position:relative}
+.ps-bar button{width:100%;min-height:44px;display:flex;align-items:center;gap:8px;padding:4px 8px;border:0;border-bottom:3px solid #E2E8F0;border-radius:8px 8px 0 0;background:none;color:#0F172A;font-family:inherit;font-size:14px;font-weight:600;line-height:1.2;text-align:left;cursor:pointer}
+.ps-bar button:hover{background:#F8FAFC}.ps-bar li.on button{background:#F0FDFA;border-color:#0D9488}.ps-bar li.done button{border-color:#0D9488}
+.ps-bar i{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;line-height:1;font-style:normal;background:#F1F5F9;color:#334155}
+.ps-bar li.on i,.ps-bar li.done i{background:#0F766E;color:#fff}
+.ps-bar span{min-width:0}.ps-bar small{display:block;font-weight:400;font-size:12px;color:#475569}
+.ps-b{border-top:1px solid #E2E8F0;padding:12px 16px 14px;background:#F8FAFC;border-radius:0 0 12px 12px}.ps-b[hidden]{display:none}
+.ps-b h3{margin:0 0 6px;font-size:16px}.ps-b p{margin:0 0 8px}.ps-b ul{margin:0 0 8px;padding-left:20px}
+.ps-in{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 10px}.ps-in label{font-weight:700;margin:0}.ps-in input{width:96px;min-height:42px;margin:0 6px 0 0;font-variant-numeric:tabular-nums}
+.ps-say{background:#F0FDFA;border-left:3px solid #0D9488;border-radius:0 8px 8px 0;padding:8px 12px;font-weight:600}
+.ps-nav{display:flex;gap:8px;margin-top:10px}.ps-tb{margin:10px 0 6px;width:auto}.ps-tb td,.ps-tb th{padding:4px 10px;text-align:center;font-variant-numeric:tabular-nums}
+.at{margin-top:10px;border:1px solid #E2E8F0;border-radius:10px;background:#F8FAFC;color:#0F172A}
+.at>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;font-size:14px;font-weight:600;color:#0F766E}.at>summary::-webkit-details-marker{display:none}
+.at>summary::after{content:"";margin-left:auto;width:8px;height:8px;flex:none;border:solid #475569;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s}.at[open]>summary::after{transform:rotate(-135deg)}
+.at>summary small{font-weight:400;font-size:12.5px;color:#475569;margin-left:4px}
+.at-b{padding:2px 12px 12px}.at-tag{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}.at-tag span{font-size:12.5px;background:#fff;border:1px solid #E2E8F0;border-radius:999px;padding:3px 10px;color:#334155}
+.at dl{margin:0;background:#fff;border:1px solid #E2E8F0;border-radius:10px}.at dl>div{display:grid;grid-template-columns:108px minmax(0,1fr);gap:4px 14px;padding:10px 12px;border-top:1px solid #E2E8F0}.at dl>div:first-child{border-top:0}
+.at dt{font-weight:700;color:#0F766E}.at dd{margin:0;min-width:0}.at dd>.src{display:block;margin-top:4px}
+.at-ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}.at-ctl select{width:auto;max-width:100%;min-height:42px;flex:0 1 300px;margin:0}
+.at textarea{width:100%;margin:6px 0 0;min-height:64px;font-size:15px}.at label:not(.sr){font-weight:600;margin:0}
+.at-fig{height:190px;min-height:0}.noat .at{display:none}
+@media(max-width:760px){.ps-t{display:none}.ps-bar{padding:4px}.ps-bar ol{gap:2px}.ps-bar button{flex-direction:column;justify-content:flex-start;gap:4px;padding:6px 2px;font-size:12.5px;text-align:center;min-height:62px}.ps-bar small{display:none}.at dl>div{grid-template-columns:minmax(0,1fr)}.at>summary small{display:block;margin:0}.at-ctl .seg{flex:1 1 100%}.at-ctl select{flex:1 1 100%}}
+@media print{.pisa,.at:not([open]){display:none!important}}
 </style>
 </head>
 <body>
@@ -5143,10 +5171,10 @@ const DP6 = [
     const c = pick(R, [[2, 10], [3, 10], [1, 10]]), [A, B] = c.map((m) => MONTHS[m - 1]), pa = A.d / A.days, pb = B.d / B.days, F = (M) => fr(vn(M.d, 1), M.days, false);
     const de = `Theo QCVN 02:2022/BXD (Phụ lục A, Bảng A.28), ở trạm Đông Hà, số ngày mưa trung bình nhiều năm của tháng ${A.m} là ${vn(A.d, 1)} ngày (tháng có ${A.days} ngày), của tháng ${B.m} là ${vn(B.d, 1)} ngày (tháng có ${B.days} ngày).`;
     const sol = `Tháng ${A.m}: ${F(A)} ≈ ${vn(pa, 2)}; tháng ${B.m}: ${F(B)} ≈ ${vn(pb, 2)}. Tháng ${pa < pb ? A.m : B.m} ít có khả năng mưa hơn.`;
-    if (ty === "tl") return { q: de + " a) Tính xác suất thực nghiệm của sự kiện “Một ngày có mưa” trong mỗi tháng (làm tròn đến hàng phần trăm). b) Muốn tổ chức hoạt động ngoài trời ở Đông Hà, nên chọn tháng nào? Vì sao?", sol };
+    if (ty === "tl") return { ms: c, q: de + " a) Tính xác suất thực nghiệm của sự kiện “Một ngày có mưa” trong mỗi tháng (làm tròn đến hàng phần trăm). b) Muốn tổ chức hoạt động ngoài trời ở Đông Hà, nên chọn tháng nào? Vì sao?", sol };
     const [M, pm, po] = R() < 0.5 ? [A, pa, pb] : [B, pb, pa];
-    if (ty === "tln") return { k: "mua" + M.m, q: de + ` Tính xác suất thực nghiệm của sự kiện “Một ngày tháng ${M.m} có mưa” (làm tròn đến hàng phần trăm).`, a: vn(pm, 2), sol };
-    return { k: "mua" + M.m, q: de + ` Xác suất thực nghiệm của sự kiện “Một ngày tháng ${M.m} có mưa” (làm tròn đến hàng phần trăm) là`, ...mcFrom(R, vn(pm, 2), [vn(1 - pm, 2), vn(po, 2), "0,50"], +pm.toFixed(2), [+(1 - pm).toFixed(2), +po.toFixed(2), 0.5]), sol };
+    if (ty === "tln") return { ms: c, k: "mua" + M.m, q: de + ` Tính xác suất thực nghiệm của sự kiện “Một ngày tháng ${M.m} có mưa” (làm tròn đến hàng phần trăm).`, a: vn(pm, 2), sol };
+    return { ms: c, k: "mua" + M.m, q: de + ` Xác suất thực nghiệm của sự kiện “Một ngày tháng ${M.m} có mưa” (làm tròn đến hàng phần trăm) là`, ...mcFrom(R, vn(pm, 2), [vn(1 - pm, 2), vn(po, 2), "0,50"], +pm.toFixed(2), [+(1 - pm).toFixed(2), +po.toFixed(2), 0.5]), sol };
   } },
 ];
 const LOCGEN = [
@@ -6388,6 +6416,7 @@ PAGES.mophong = (main) => {
   let cur = pre3 ? "space3d" : store.get("labSt", "galton"), gf = 0, lvf = "all";
   if (!LAB_BY[cur]) cur = "galton";
   main.innerHTML = `<div class="phead"><div><span class="eyebrow">Phòng mô phỏng · ${LAB_ST.length} trạm thí nghiệm</span><h1>Mô phỏng xác suất trên lớp</h1><p>Chọn một trạm, chiếu lên màn hình, cho cả lớp <b>dự đoán trước</b> rồi mới thực hiện. Máy tính làm được từ 1 đến 5 000 lần thử chỉ trong vài giây.</p></div></div>
+    <div data-pisa></div>
     <div class="filt lab-lvf" role="group" aria-label="Lọc trạm theo mức độ"><button type="button" data-lvf="all" aria-pressed="true">Tất cả (${LAB_ST.length})</button><button type="button" data-lvf="chuan" aria-pressed="false">Đúng chuẩn Toán ${GRADE}</button><button type="button" data-lvf="mr" aria-pressed="false">Mở rộng / Lớp trên</button></div>
     <div class="labgrid" data-lg></div>
     <section class="box labstage" data-st></section>`;
@@ -6396,7 +6425,7 @@ PAGES.mophong = (main) => {
     grid.innerHTML = LAB_ST.filter((s) => (!gf || s.g.includes(gf)) && (lvf === "all" || s.lv === lvf)).map((s) => `<button type="button" class="lcard2${s.id === cur ? " on" : ""}" data-sid="${s.id}" aria-pressed="${s.id === cur}"><span class="lab-th" style="--c1:${s.c[0]};--c2:${s.c[1]}">${TH[s.id]}</span><span class="lc-t"><b>${esc(s.ten)}</b><small>${esc(s.sub)}</small>${s.nt ? `<span class="lc-nt">${esc(s.nt)}</span>` : ""}<span class="lc-g">${s.lb ? `<i style="--gc:${LVC[s.lv]}">${esc(s.lb)}</i>${s.ok ? `<em class="ok">✓ Đúng chuẩn</em>` : ""}` : s.g.map((g) => `<i style="--gc:${GC[g]}">${g}</i>`).join("")}${s.ext ? `<em>mở rộng</em>` : ""}</span></span></button>`).join("");
     $$("[data-sid]", grid).forEach((x) => (x.onclick = () => open(x.dataset.sid, true)));
   };
-  const open = (id, scroll) => { cur = id; store.set("labSt", id); mountStation(stage, id); cards(); if (scroll) stage.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); };
+  const open = (id, scroll) => { cur = id; store.set("labSt", id); mountStation(stage, id); pisaBar($("[data-pisa]", main), pisaSt(id)); cards(); if (scroll) stage.scrollIntoView({ behavior: REDUCE ? "auto" : "smooth", block: "start" }); };
   $$("[data-gf]", main).forEach((x) => (x.onclick = () => { gf = +x.dataset.gf; store.set("labG", gf); $$("[data-gf]", main).forEach((y) => y.setAttribute("aria-pressed", y === x)); cards(); }));
   $$("[data-lvf]", main).forEach((x) => (x.onclick = () => { lvf = x.dataset.lvf; $$("[data-lvf]", main).forEach((y) => y.setAttribute("aria-pressed", y === x)); cards(); }));
   cards(); open(cur, false);
@@ -6855,6 +6884,101 @@ function locNumCheck(text, P) {
 const parseVN = (t) => { let s = String(t).replace(/\s/g, ""); if (/,/.test(s)) s = s.replace(/\./g, "").replace(",", "."); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, ""); return Number(s); };
 const okUrl = (u) => (/^https?:\/\/[^\s"'<>]+$/i.test(String(u || "")) ? String(u) : "");
 /* ---------- trang: Bài tập theo địa phương ---------- */
+/* ===== Khung toán học PISA (4 bước) và khung thiết kế nhiệm vụ thực tế – mức Toán 6 =====
+   Không ghi gì vào bộ nhớ trình duyệt, không gửi đi đâu: n, k và ô lập luận chỉ nằm trên trang đang mở. */
+const PISA4 = [["Mô hình hóa", "Formulate"], ["Triển khai", "Employ"], ["Diễn giải", "Interpret"], ["Đánh giá", "Evaluate"]];
+const kn = (k, n) => `<span class="nw">${mh(`{{${vn(k)}|${vn(n)}}}`)} ${eq3(k / n)} <b>${vn(k / n, 3)}</b></span>`;
+/* dịch k/n thành câu đời sống; c = { u: "lần rút thẻ", v: "lần", y: "rút được thẻ phường" } */
+function lifeSay(c, k, n) {
+  if (!(n > 0)) return "";
+  if (k === 0) return `Trong ${vn(n)} ${c.u}, chưa có ${c.v} nào ${c.y}.`;
+  if (k === n) return `Cả ${vn(n)} ${c.u} đều ${c.y}.`;
+  const v = (k / n) * 100, r = Math.round(v), ex = n === 100;
+  return `Trong 100 ${c.u}, có ${r < 1 ? "chưa đến 1" : r > 99 ? "gần 100" : (ex ? "" : "khoảng ") + r} ${c.v} ${c.y}.`;
+}
+const simK = (p, n) => { let k = 0; for (let i = 0; i < n; i++) if (Math.random() < p) k++; return k; };
+/* thanh 4 bước, một hàng ngang; bấm một bước để mở, bấm lại để thu gọn */
+function pisaBar(host, c) {
+  const st = { i: -1, n: c.n == null ? "" : String(c.n), k: c.k == null ? "" : String(c.k), cmp: null }, id = "ps" + Math.random().toString(36).slice(2, 7);
+  const val = () => { const n = parseVN(st.n), k = parseVN(st.k); if (!st.n.trim() || !st.k.trim()) return { e: "Nhập n và k để tính." }; if (!isFinite(n) || !isFinite(k) || n <= 0 || k < 0 || n % 1 || (k % 1 && !c.dec)) return { e: "n là số tự nhiên khác 0, k là số tự nhiên." }; if (k > n) return { e: "k không thể lớn hơn n." }; return { n, k }; };
+  const res = () => { const v = val(); return v.e ? `<span class="src" style="font-style:normal">${v.e}</span>` : `Xác suất thực nghiệm: ${kn(v.k, v.n)}`; };
+  const body = () => {
+    const v = val();
+    if (st.i === 0) return `<p>${c.boi}</p><ul><li><b>Sự kiện cần quan tâm:</b> “${esc(c.ev)}”.</li><li><b>Số lần thực hiện</b> n${c.n == null ? "" : ` = ${vn(c.n)}`}${c.nn ? ` (${esc(c.nn)})` : ""}.</li><li><b>Số lần sự kiện xảy ra</b> k${c.k == null ? "" : ` = ${vn(c.k, 1)}`}${c.kk ? ` (${esc(c.kk)})` : ""}.</li></ul>`;
+    if (st.i === 1) return `<p>${c.lam}</p><div class="ps-in"><label for="${id}n">n</label><input id="${id}n" data-pn type="text" inputmode="numeric" value="${esc(st.n)}" autocomplete="off"><label for="${id}k">k</label><input id="${id}k" data-pk type="text" inputmode="numeric" value="${esc(st.k)}" autocomplete="off"><span data-pres aria-live="polite">${res()}</span></div>`;
+    if (st.i === 2) return v.e ? `<p>${v.e.replace(/\.$/, "")} ở bước 2, rồi quay lại đây để diễn giải.</p>` : `<p>Từ ${kn(v.k, v.n)}, nói bằng lời đời thường:</p><p class="ps-say">${esc(lifeSay(c, v.k, v.n))}</p>${v.n < 30 ? `<p class="src" style="font-style:normal">n còn nhỏ nên đây mới là nhận xét tạm thời.</p>` : ""}`;
+    return `<ul><li>Kết quả khi n = 20 so với n = 1 000 đã ổn định chưa?</li><li>Kết quả có hợp lí với thực tế ${c.lab ? "em quan sát được" : "địa phương"} không? Vì sao?</li></ul>${v.e ? `<p class="src" style="font-style:normal">${v.e.replace(/\.$/, "")} ở bước 2 để máy tính thử lại.</p>` : `<button type="button" class="btn sm" data-cmp>${svgI("refresh")}Máy tính thử 3 lượt với n = 20 và n = 1 000</button><div data-cmpo aria-live="polite">${st.cmp || ""}</div>`}`;
+  };
+  const draw = (focus) => {
+    host.innerHTML = `<section class="pisa" aria-label="Bốn bước giải quyết vấn đề thực tế theo khung toán học PISA"><div class="ps-bar"><b class="ps-t">4 bước PISA</b><ol>${PISA4.map(([a, b], i) => `<li class="${i < st.i ? "done" : i === st.i ? "on" : ""}"><button type="button" data-ps="${i}" aria-expanded="${i === st.i}" aria-controls="${id}b"><i>${i < st.i ? "✓" : i + 1}</i><span>${a}<small>${b}</small></span></button></li>`).join("")}</ol></div>
+      <div class="ps-b" id="${id}b"${st.i < 0 ? " hidden" : ""}>${st.i < 0 ? "" : `<h3>Bước ${st.i + 1} – ${PISA4[st.i][0]}</h3>${body()}<div class="ps-nav">${st.i < 3 ? `<button type="button" class="btn sm pri" data-pnx>Bước ${st.i + 2}${svgI("next")}</button>` : ""}<button type="button" class="btn sm" data-pcl>Thu gọn</button></div>`}</div></section>`;
+    $$("[data-ps]", host).forEach((b) => (b.onclick = () => { const i = +b.dataset.ps; st.i = st.i === i ? -1 : i; draw(i); }));
+    const nx = $("[data-pnx]", host); if (nx) nx.onclick = () => { st.i++; draw(st.i); };
+    const cl = $("[data-pcl]", host); if (cl) cl.onclick = () => { const i = st.i; st.i = -1; draw(i); };
+    const pn = $("[data-pn]", host), pk = $("[data-pk]", host), up = () => { st.n = pn.value; st.k = pk.value; st.cmp = null; $("[data-pres]", host).innerHTML = res(); };
+    if (pn) { pn.oninput = up; pk.oninput = up; }
+    const cm = $("[data-cmp]", host); if (cm) cm.onclick = () => { const v = val(), p = v.k / v.n, r = (n) => [0, 1, 2].map(() => simK(p, n) / n), a = r(20), b = r(1000), d = (x) => Math.max(...x) - Math.min(...x);
+      const row = (n, x) => `<tr><td>n = ${vn(n)}</td>${x.map((y) => `<td>${vn(y, 3)}</td>`).join("")}<td>${vn(d(x), 3)}</td></tr>`;
+      st.cmp = `<table class="ds ps-tb"><tr><th>Số lần thử</th><th>Lượt 1</th><th>Lượt 2</th><th>Lượt 3</th><th>Lệch nhiều nhất</th></tr>${row(20, a)}${row(1000, b)}</table><p class="src" style="font-style:normal">Mô phỏng ngẫu nhiên với tỉ lệ k/n ở bước 2. Với n nào thì ba lượt cho kết quả gần nhau hơn?</p>`; $("[data-cmpo]", host).innerHTML = st.cmp; };
+    if (focus != null) { const f = $(`[data-ps="${focus}"]`, host); if (f) f.focus({ preventScroll: true }); }
+  };
+  draw();
+}
+/* bước 1 – 3 cho trang Bài tập địa phương: lấy số liệu thật của nơi đang chọn */
+function pisaLoc(P) {
+  const S = setsOf(P, (s) => s.kq).sort((a, b) => b.tong - a.tong)[0], H = P.dvhc;
+  if (S) return { boi: `${esc(S.ctx)} <span class="src">(${esc(S.nguon)})</span>.`, ev: `một ${S.ai1} ${S.ev[0]}`, n: S.tong, k: S.v[0], nn: `số ${S.ai1}`, kk: `số ${S.don} ${S.ev[0]}`, lam: "Đếm từ bảng số liệu, rồi lập tỉ số giữa số lần sự kiện xảy ra và tổng số lần thực hiện.", u: S.ai1, v: S.don, y: S.ev[0] };
+  if (H && H.phuong) { const tot = H.xa + H.phuong + H.dk; return { boi: `${esc(cap1(P.ten))} có ${tot} đơn vị hành chính cấp xã, trong đó có ${H.phuong} phường <span class="src">(${esc(H.nguon)})</span>. Viết tên mỗi đơn vị lên một thẻ, rút một thẻ, ghi kết quả rồi trả lại hộp.`, ev: "Rút được thẻ ghi tên một phường", nn: "số lần rút thẻ", kk: "số lần rút được thẻ phường", lam: "Cho lớp rút thẻ nhiều lần, đếm số lần sự kiện xảy ra, rồi lập tỉ số.", u: "lần rút thẻ", v: "lần", y: "rút được thẻ ghi tên một phường" }; }
+  return { boi: "Chọn một số liệu của địa phương mà em quan tâm.", ev: "sự kiện em chọn", nn: "số lần quan sát", kk: "số lần sự kiện xảy ra", lam: "Quan sát hoặc đếm từ bảng số liệu, rồi lập tỉ số.", u: "lần quan sát", v: "lần", y: "sự kiện xảy ra" };
+}
+const PISA_ST = {
+  galton: ["Thả nhiều viên bi qua các hàng chốt.", "bi rơi vào ô chính giữa", "lần thả bi", "lần", "bi rơi vào ô chính giữa"],
+  race: ["Gieo hai xúc xắc, ngựa mang số bằng tổng số chấm được đi một bước.", "tổng số chấm bằng 7", "lần gieo", "lần", "tổng số chấm bằng 7"],
+  secret: ["Tung một nắp chai không cân đối, chưa biết trước khả năng rơi ngửa.", "nắp chai rơi ngửa", "lần tung", "lần", "nắp chai rơi ngửa"],
+  slider: ["Tung một đồng xu nhiều lần.", "đồng xu xuất hiện mặt N", "lần tung", "lần", "đồng xu xuất hiện mặt N"],
+  rps: ["Hai bạn chơi oẳn tù tì nhiều ván.", "hai bạn hòa", "ván", "ván", "hai bạn hòa"],
+  custom: ["Chọn một thí nghiệm và các kết quả làm sự kiện xảy ra.", "sự kiện đã chọn ở trạm", "lần thực hiện", "lần", "sự kiện đã chọn xảy ra"],
+};
+const pisaSt = (id) => { const a = PISA_ST[id] || PISA_ST.custom; return { lab: true, boi: `Trạm <b>${esc((LAB_BY[id] || LAB_ST[0]).ten)}</b>: ${esc(a[0])}`, ev: a[1], nn: "tổng số " + a[2], kk: `số ${a[3]} ${a[4]}`, lam: "Cho máy chạy ở trạm bên dưới, đọc n và k rồi nhập vào đây.", u: a[2], v: a[3], y: a[4] }; };
+/* ----- khung thiết kế nhiệm vụ thực tế: 5 tiêu chí, gắn cuối mỗi bài tập địa phương, mặc định thu gọn ----- */
+function atInfo(x) {
+  const P = LP(), H = P.dvhc, tot = H ? H.xa + H.phuong + H.dk : 0, card = (y) => ({ u: "lần rút thẻ", v: "lần", y });
+  if (x.claude) return { boi: "Đề do Claude soạn theo số liệu địa phương. Thầy cô kiểm tra số liệu và nguồn trước khi dùng.", ng: "Xã hội", sk: [] };
+  if (x.ctx === "mua") { const [a, b] = x.ms || [3, 10], M = (m) => MONTHS[m - 1], e = (m) => ({ t: `Một ngày tháng ${m} có mưa`, p: M(m).d / M(m).days, c: { u: `ngày tháng ${m}`, v: "ngày", y: "có mưa" } });
+    return { boi: `Mưa ảnh hưởng đến việc đi học, mùa vụ và hoạt động ngoài trời. Ở Đông Hà, tháng ${b} mưa nhiều hơn hẳn tháng ${a}, nên chọn ngày cho cả lớp đi trải nghiệm cần nhìn vào số liệu.`, ng: "Khoa học", sk: [e(b), e(a)] }; }
+  if (x.ctx === "hsg") { const S = setsOf(P, (s) => s.kq).find((s) => x.q.startsWith(s.ctx)) || setsOf(P, (s) => s.kq)[0], hs = /^hsg/.test(S.id);
+    return { boi: hs ? "Kì thi học sinh giỏi là chuyện học sinh, phụ huynh và thầy cô ở địa phương đều quan tâm. Tỉ số giúp nhận xét theo số liệu, không theo cảm tính." : "Đây là số liệu của địa phương do thầy cô nhập, có ghi nguồn; học sinh có thể hỏi thêm người thân, thầy cô để hiểu con số.", ng: "Xã hội",
+      sk: S.ev.map((y, i) => ({ t: `Một ${S.ai1} ${y}`, p: (i ? S.tong - S.v[0] : S.v[0]) / S.tong, c: { u: S.ai1, v: S.don, y } })) }; }
+  if (x.ctx === "dvhc" && H) return { boi: `Sau sắp xếp, học sinh cần biết nơi mình sống thuộc xã hay phường nào, và cả ${P.ten} có bao nhiêu đơn vị. Đây là thông tin dùng thật khi ghi địa chỉ, làm hồ sơ.`, ng: "Xã hội",
+    sk: [{ t: "Rút được thẻ ghi tên một xã", p: H.xa / tot, c: card("rút được thẻ ghi tên một xã") }, { t: "Rút được thẻ ghi tên một phường", p: H.phuong / tot, c: card("rút được thẻ ghi tên một phường") }, { t: "Rút được thẻ ghi tên một đơn vị cấp xã (chắc chắn xảy ra)", p: 1, c: card("rút được thẻ ghi tên một đơn vị cấp xã") }] };
+  const ph = P.phuong; if (!ph.length) return { boi: "Bài dùng tên gọi quen thuộc ở địa phương.", ng: "Xã hội", sk: [] };
+  return { boi: `Tên phường ở ${P.ngan} là địa danh học sinh gặp hằng ngày. Dùng tên thật giúp các em hiểu “kết quả có thể” trước khi làm với số liệu lớn hơn.`, ng: "Xã hội",
+    sk: [{ t: `Rút được thẻ phường ${ph[0]}`, p: 1 / ph.length, c: card(`rút được thẻ phường ${ph[0]}`) }, { t: "Rút được thẻ ghi tên một phường (chắc chắn xảy ra)", p: 1, c: card("rút được thẻ ghi tên một phường") }, { t: "Rút được thẻ ghi tên một xã (không thể xảy ra)", p: 0, c: card("rút được thẻ ghi tên một xã") }] };
+}
+const atHTML = (x, i) => { const A = atInfo(x), t = x.at || (x.at = { e: 0, n: 100, lap: "", open: false, h: null });
+  return `<details class="at" data-at="${i}"${t.open ? " open" : ""}><summary>${svgI("clip")}<span>Khung thiết kế nhiệm vụ thực tế <small>5 tiêu chí Authentic Task · dành cho giáo viên</small></span></summary><div class="at-b">
+    <div class="at-tag"><span>PISA: <b>Sự không chắc chắn &amp; Dữ liệu</b></span><span>Bối cảnh ${A.ng}</span><span>SEA-PLM: Khả năng &amp; Dữ liệu, bối cảnh địa phương</span></div>
+    <dl><div><dt>Bối cảnh</dt><dd><i>Vì sao số liệu này đáng tìm hiểu?</i> ${esc(A.boi)}</dd></div>
+    <div><dt>Toán học</dt><dd>Trọng tâm Toán 6: sự kiện chắc chắn, không thể, có thể xảy ra; xác suất thực nghiệm <span class="nw">${mh("{{k|n}}")}</span>.</dd></div>
+    <div><dt>Quyết định</dt><dd>${A.sk.length ? `Học sinh tự chọn sự kiện và số lần thử n.<div class="at-ctl"><label class="sr" for="at${i}e">Sự kiện cần kiểm chứng, bài ${i + 1}</label><select id="at${i}e" data-ate>${A.sk.map((s, j) => `<option value="${j}"${j === t.e ? " selected" : ""}>${esc(s.t)}</option>`).join("")}</select><span class="seg" role="group" aria-label="Số lần thử n">${[20, 100, 1000].map((n) => `<button type="button" data-atn="${n}" aria-pressed="${n === t.n}">n = ${vn(n)}</button>`).join("")}</span><button type="button" class="btn sm pri" data-atr>${svgI("play")}Thử</button></div>` : "Học sinh tự chọn sự kiện và số lần thử n ở Phòng mô phỏng."}<span class="src" style="font-style:normal">Muốn đối chiếu, chọn địa phương khác ở đầu trang.</span></dd></div>
+    <div><dt>Lập luận</dt><dd><label for="at${i}l">Vì sao không nên kết luận vội chỉ từ ít lần thử?</label><textarea id="at${i}l" data-atl rows="2" maxlength="400" placeholder="Gợi ý: so sánh kết quả của vài lượt n = 20 với n = 1 000…">${esc(t.lap)}</textarea><span class="src" style="font-style:normal">Chỉ hiện trên trang này: không lưu, không gửi đi. Không ghi họ tên học sinh.</span></dd></div>
+    <div><dt>Bằng chứng</dt><dd>${A.sk.length ? `<div data-ato aria-live="polite"><span class="src" style="font-style:normal">Bấm “Thử” để có biểu đồ và câu diễn giải.</span></div>` : ""}<div class="at-ctl">${A.sk.length ? "" : `<a class="btn sm" href="#mophong">Mở Phòng mô phỏng</a>`}<button type="button" class="btn sm" data-atp>${svgI("doc")}Phiếu học tập A4 của bài</button></div></dd></div></dl></div></details>`; };
+function atBind(box, items) {
+  $$("[data-at]", box).forEach((el) => { const x = items[+el.dataset.at], t = x.at, A = atInfo(x);
+    el.ontoggle = () => { t.open = el.open; if (el.open && t.h) show(); };
+    $("[data-atl]", el).oninput = (e) => { t.lap = e.target.value; };
+    $("[data-atp]", el).onclick = () => { store.set("tab", "phieu"); location.hash = "bai-" + x.l; };
+    const show = () => { const o = $("[data-ato]", el); if (!o || !t.h) return; const S = A.sk[t.he], [n, k] = t.h[t.h.length - 1];
+      o.innerHTML = `<div class="fig at-fig"></div><p style="margin:4px 0">n = ${vn(n)}, k = ${vn(k)}, xác suất thực nghiệm ${kn(k, n)}</p><p class="ps-say">${esc(lifeSay(S.c, k, n))}</p><p class="src" style="font-style:normal">Mô phỏng ngẫu nhiên theo tỉ lệ trong số liệu của đề, không phải số liệu mới.</p>`;
+      lineChart($(".at-fig", o), () => [{ pts: [[0, S.p], [n, S.p]], color: "#64748B", dash: true, label: "theo số liệu" }, { pts: t.h.map(([a, b]) => [a, b / a]), color: "#0D9488", w: 2.4 }], { xmin: n, label: `Xác suất thực nghiệm của sự kiện “${S.t}” theo số lần thử`, xlab: "số lần thử" }); };
+    const se = $("[data-ate]", el); if (!se) return;
+    const clr = () => { t.h = null; $("[data-ato]", el).innerHTML = `<span class="src" style="font-style:normal">Bấm “Thử” để có biểu đồ và câu diễn giải.</span>`; };
+    se.onchange = () => { t.e = +se.value; clr(); };
+    $$("[data-atn]", el).forEach((b) => (b.onclick = () => { t.n = +b.dataset.atn; $$("[data-atn]", el).forEach((y) => y.setAttribute("aria-pressed", y === b)); clr(); }));
+    $("[data-atr]", el).onclick = () => { const S = A.sk[t.e], h = []; let k = 0; for (let n = 1; n <= t.n; n++) { if (Math.random() < S.p) k++; if (n <= 40 || n % 5 === 0 || n === t.n) h.push([n, k]); } t.h = h; t.he = t.e; show(); };
+    if (el.open && t.h) show();
+  });
+}
 PAGES.diaphuong = (main) => {
   const st = locRead(); st.id = ["qt", "hue", "khac"].includes(st.id) ? st.id : "qt"; st.sets = st.sets && typeof st.sets === "object" ? st.sets : {}; st.khac = st.khac && typeof st.khac === "object" ? st.khac : {};
   let seed = (Math.random() * 1e9) | 0, showAns = false, nQ = 4, items = [], datOpen = false;
@@ -6862,7 +6986,8 @@ PAGES.diaphuong = (main) => {
   const save = () => { locWrite(st); locReset(); };
   main.innerHTML = `<div class="phead"><div><span class="eyebrow">Bài tập theo địa phương</span><h1>Bài tập xác suất với số liệu nơi thầy cô dạy</h1><p>Chọn nơi thầy cô dạy: bài tập Toán ${GRADE} dùng số liệu thật, có ghi nguồn, của địa phương đó. Lựa chọn này áp dụng cả cho Sinh đề và “Câu hỏi thêm” trong từng bài.</p></div></div>
     <div class="row" style="margin:4px 0 14px"><div class="seg" role="group" aria-label="Chọn địa phương">${["qt", "hue", "khac"].map((k) => `<button type="button" data-loc="${k}" aria-pressed="${k === st.id}">${LBL[k]}</button>`).join("")}</div></div>
-    <section class="box" data-ex aria-live="polite"></section><div data-dat style="margin-top:14px"></div>`;
+    <div data-pisa></div>
+    <section class="box" data-ex></section><div data-dat style="margin-top:14px"></div>`;
   const srcP = (s) => (s ? `<p class="src" style="margin:4px 0 0">Nguồn: ${esc(s.t)}.${okUrl(s.u) ? ` <a href="${esc(okUrl(s.u))}" target="_blank" rel="noopener">Mở tài liệu gốc</a>` : ""}</p>` : "");
   const setCard = (s) => `<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--line)"><div class="row" style="justify-content:space-between"><b>${esc(s.ten)}</b>${s.user ? `<span class="row"><span class="chip">giáo viên nhập</span><button type="button" class="btn sm" data-del="${s.id.slice(2)}">Xóa</button></span>` : ""}</div>
     <table class="ds" style="margin:6px 0"><tr><th>Nhóm</th><th>Số lượng (${esc(s.don)})</th></tr>${s.cats.map((c, i) => `<tr><td>${esc(c)}</td><td>${nv(s.v[i])}</td></tr>`).join("")}<tr><td><b>Tổng</b></td><td><b>${nv(s.tong)}</b></td></tr></table>${s.ghi ? `<p class="src" style="margin:0">${esc(s.ghi)}</p>` : ""}${srcP(s.src)}</div>`;
@@ -6915,7 +7040,7 @@ PAGES.diaphuong = (main) => {
     ${x.ty === "mc" ? `<div class="op" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 16px;margin-top:6px">${x.o.map((op, j) => `<span><b>${"ABCD"[j]}.</b> ${mh(op)}</span>`).join("")}</div>` : ""}
     ${x.ty === "ds" ? `<table class="ds" style="margin-top:6px"><tr><th>Ý</th><th>Khẳng định</th><th>Đúng</th><th>Sai</th></tr>${x.st.map((s, j) => `<tr><td>${"abcd"[j]})</td><td>${mh(s[0])}</td>${["Đ", "S"].map((v) => `<td class="dsc"><input type="radio" name="dp${i}_${j}" value="${v}" data-dsp="${i}|${j}"${(x.pick || {})[j] === v ? " checked" : ""} aria-label="Ý ${"abcd"[j]}: ${v === "Đ" ? "Đúng" : "Sai"}"></td>`).join("")}</tr>`).join("")}</table>` : ""}
     ${x.ty === "tln" ? `<div>Đáp số: ………………</div>` : ""}
-    ${showAns ? note(mh(ansOf(x)), "ok") : ""}</div>`;
+    ${showAns ? note(mh(ansOf(x)), "ok") : ""}${atHTML(x, i)}</div>`;
   const gen = () => {
     const P = LP(), R = rng(seed), base = [], seen = new Set(); items = items.filter((x) => x.claude);
     /* mỗi bài một bối cảnh: 1) đơn vị hành chính cấp xã, 2) số ngày mưa (Quảng Trị), 3) kì thi học sinh giỏi; các bài sau xoay vòng bối cảnh ít dùng nhất, đổi dạng câu và không lặp đề */
@@ -6929,7 +7054,7 @@ PAGES.diaphuong = (main) => {
       let x = G.f(R, ty);
       /* kì thi học sinh giỏi: luân phiên bộ số liệu cấp tỉnh và quốc gia */
       if (c === "hsg" && kqs.length > 1) { const S = P.sets.find((s) => s.id === kqs[kq % kqs.length]); for (let t = 0; t < 40 && !x.q.startsWith(S.ctx); t++) x = G.f(R, ty); kq++; }
-      if (seen.has(x.q) || (x.k && seen.has(x.k))) continue; seen.add(x.q); if (x.k) seen.add(x.k); used.add(G.lv + G.ctx + ty); base.push({ ...x, ty, lv: G.lv, l: G.l });
+      if (seen.has(x.q) || (x.k && seen.has(x.k))) continue; seen.add(x.q); if (x.k) seen.add(x.k); used.add(G.lv + G.ctx + ty); base.push({ ...x, ty, lv: G.lv, l: G.l, ctx: c });
     }
     items = [...base, ...items];
   };
@@ -6943,7 +7068,8 @@ PAGES.diaphuong = (main) => {
     $("[data-regen]", box).onclick = () => { seed = (Math.random() * 1e9) | 0; gen(); renderEx(); };
     $("[data-ans]", box).onclick = () => { showAns = !showAns; renderEx(); };
     $$("[data-dsp]", box).forEach((r) => (r.onchange = () => { const [i, j] = r.dataset.dsp.split("|").map(Number); (items[i].pick = items[i].pick || {})[j] = r.value; }));
-    $("[data-copy]", box).onclick = () => copyText($("[data-list]", box).innerText, $("[data-out]", box));
+    atBind(box, items);
+    $("[data-copy]", box).onclick = () => { const l = $("[data-list]", box); l.classList.add("noat"); const t = l.innerText; l.classList.remove("noat"); copyText(t, $("[data-out]", box)); };
     claudeUI();
     zoomify(main);
   };
@@ -6967,7 +7093,7 @@ Chỉ trả về JSON là một mảng, mỗi phần tử: {"de": "đề bài", 
       } catch (err) { out.innerHTML = note(err && err.code === "not_granted" ? "Chưa được cấp quyền hỏi Claude." : err && err.code === "rate_limited" ? "Đang có nhiều yêu cầu, thử lại sau ít phút." : "Chưa soạn được bài tập, thử lại sau.", "bad"); b.disabled = false; }
     };
   };
-  const renderAll = () => { $$("[data-loc]", main).forEach((b) => b.setAttribute("aria-pressed", b.dataset.loc === st.id)); items = []; gen(); renderDat(); renderEx(); };
+  const renderAll = () => { $$("[data-loc]", main).forEach((b) => b.setAttribute("aria-pressed", b.dataset.loc === st.id)); items = []; gen(); pisaBar($("[data-pisa]", main), pisaLoc(LP())); renderDat(); renderEx(); };
   $$("[data-loc]", main).forEach((b) => (b.onclick = () => { st.id = b.dataset.loc; save(); renderAll(); }));
   renderAll();
   const onCaps = () => claudeUI(); document.addEventListener("lpe-caps", onCaps); CLEANUP.push(() => document.removeEventListener("lpe-caps", onCaps));
