@@ -1347,7 +1347,11 @@ input[type=checkbox],input[type=radio]{accent-color:#0D9488}
 .vt-gv th{background:#F1F5F9;font-weight:700}
 .vt-gv tr th:first-child{text-align:left}
 
-/* ===== Khung PISA 4 bước & Authentic Task (SEA-PLM) – chuẩn Toán 6 ===== */
+/* màn hình hẹp: kế hoạch bài dạy, phiếu A4 không tràn ngang (bản in giữ nguyên) */
+@media screen{.khbd,.ph2-id td{overflow-wrap:anywhere}}
+@media screen and (max-width:760px){.khbd table{table-layout:fixed}.ph2 .ph2-id{table-layout:fixed}}
+@media screen and (max-width:999px){main .actbar,main .ltab-row{margin-left:calc(-1 * max(2.2vw,12px));margin-right:calc(-1 * max(2.2vw,12px))}}
+/* ===== Khung PISA 4 bước & nhiệm vụ thực tế – chuẩn Toán 6 ===== */
 .pisa-nw{white-space:nowrap;font-variant-numeric:tabular-nums}
 .pisa-bar{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:12px;padding:8px 12px;margin:0 0 12px;box-shadow:0 1px 2px rgba(15,23,42,.03)}
 .pisa-row{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin;padding-bottom:1px}
@@ -1367,7 +1371,7 @@ input[type=checkbox],input[type=radio]{accent-color:#0D9488}
 .pisa-detail b.pt{color:#0F766E}
 .pisa-detail .pd-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pisa-detail .pd-item{background:#FFFFFF;border:1px solid #E2E8F0;border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.45}
-.pisa-detail .pd-item b{display:block;color:#0F766E;margin-bottom:2px;font-size:12.5px}
+.pisa-detail .pd-item>b:first-child{display:block;color:#0F766E;margin-bottom:2px;font-size:12.5px}
 .atask{background:#FFFFFF;border:1px solid #E2E8F0;border-left:3px solid #0D9488;border-radius:12px;padding:0;margin-top:14px;overflow:hidden}
 .atask>summary{list-style:none;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 14px;cursor:pointer;font-size:14px;font-weight:700;color:#0F172A;background:#FFFFFF}
 .atask>summary::-webkit-details-marker{display:none}
@@ -4499,7 +4503,7 @@ function mountSim(host, cfg0, opts = {}) {
     </div>
     <div class="box" data-zoom="Mô phỏng – kết quả và xác suất">
       <b>Chọn kết quả thuận lợi cho ${GRADE === 6 ? "sự kiện" : "biến cố E"}</b><div class="ev-list" data-ev style="margin:8px 0"></div><div data-omega class="scroll"></div>
-      <div class="stats" style="margin-top:10px"><div><div class="stat" data-n>0</div><small>số lần thực hiện n</small></div><div><div class="stat" data-xs style="color:var(--pepper)">–</div><small>xác suất thực nghiệm k/n</small></div><div><div class="stat" data-pv>–</div><small>xác suất P(E)</small></div></div>
+      <div class="stats" style="margin-top:10px"><div><div class="stat" data-n>0</div><small>số lần thực hiện n</small></div><div><div class="stat" data-xs style="color:var(--pepper)">–</div><small>xác suất thực nghiệm k/n</small></div><div><div class="stat" data-pv>–</div><small>mức tham chiếu</small></div></div>
       <div class="fig" data-fig style="min-height:220px;margin-top:10px"></div>
       <div data-bars style="margin-top:8px"></div><p class="src" data-explain></p>
     </div></div>`;
@@ -5532,7 +5536,7 @@ function mountQuickSim(host, L) {
   const G = groups.slice(0, 14), tot = G.reduce((a, g) => a + W[g], 0), cum = []; let acc = 0; G.forEach((g) => { acc += W[g] / tot; cum.push(acc); });
   const R = newR(), st = { n: 0, cnt: Object.fromEntries(G.map((g) => [g, 0])), ev: G[G.length - 1], last: [], auto: null, sp: 1, N: store.get("qsN", 100) };
   const SPD = [["Chậm", 1], ["Vừa", 8], ["Nhanh", 40]];
-  host.innerHTML = `<section class="box"><div class="qs-h"><h2>Mô phỏng: ${esc(M.title)}</h2><span class="src" style="font-style:normal">Bấm vào một cột để chọn biến cố E</span></div>
+  host.innerHTML = `<section class="box"><div class="qs-h"><h2>Mô phỏng: ${esc(M.title)}</h2><span class="src" style="font-style:normal">Bấm vào một cột để chọn sự kiện</span></div>
     <div class="qs"><div><div class="qs-cols" data-cols role="img"></div><div class="qs-lab" data-lab></div><div class="qs-legend"><span><i style="background:var(--teal)"></i>xác suất thực nghiệm từng kết quả</span><span><i style="background:var(--navy)"></i>sự kiện đang chọn</span><span><i style="border-top:2px dashed #64748B;height:0;border-radius:0"></i>mức tham chiếu của sự kiện</span></div></div>
       <div class="qs-ctl"><div class="qs-n"><label class="f" for="qsN">Số lần thử (N)</label><input id="qsN" type="number" min="1" max="10000" step="1" value="${st.N}"></div>
         <div class="row"><button type="button" class="btn pri" data-go>${svgI("play")} Bắt đầu</button><button type="button" class="btn" data-auto aria-pressed="false">Tự động</button><button type="button" class="btn" data-sp>Tốc độ: ${SPD[st.sp][0]}</button><button type="button" class="btn icon" data-rs aria-label="Làm lại" title="Làm lại">↺</button></div>
@@ -5833,7 +5837,7 @@ function stRace(host, ctx) {
     <details class="lab-why"><summary>Vì sao có ngựa hay thắng? (đếm số kết quả) <span class="lab-mr">Kiến thức mở rộng · Toán 9</span></summary><div data-why></div></details>`;
   const race = $("[data-race]", host);
   race.innerHTML = Array.from({ length: 12 }, (_, i) => { const s = i + 1; return `<div class="rl" data-l="${s}"><button type="button" class="rn" data-pick="${s}" style="--c:${HCOL[i]}" aria-pressed="false" aria-label="Chọn ngựa số ${s}">${s}</button><div class="rt" style="--n:${st.len}"><span class="rh" style="--p:0">${horseSVG(HCOL[i])}</span><i class="rf" aria-hidden="true"></i></div><b class="rm" data-m="${s}">0</b></div>`; }).join("");
-  const why = () => { $("[data-why]", host).innerHTML = fxh(`<div class="scroll"><table class="tbl"><thead><tr><th>Ngựa (tổng)</th>${Array.from({ length: 12 }, (_, i) => `<th class="n">${i + 1}</th>`).join("")}</tr></thead><tbody><tr><td>Số kết quả thuận lợi</td>${Array.from({ length: 12 }, (_, i) => `<td class="n">${i ? 6 - Math.abs(i + 1 - 7) : 0}</td>`).join("")}</tr><tr><td>Xác suất mỗi lần gieo</td>${Array.from({ length: 12 }, (_, i) => `<td class="n">${i ? fr(6 - Math.abs(i + 1 - 7), 36) : "0"}</td>`).join("")}</tr></tbody></table></div><p>Trong 36 kết quả đồng khả năng, tổng 7 có 6 kết quả nên ngựa số 7 được đi nhiều nhất. Ngựa số 1 không bao giờ được đi: “tổng bằng 1” là <b>biến cố không thể</b>.</p>`); };
+  const why = () => { $("[data-why]", host).innerHTML = fxh(`<div class="scroll"><table class="tbl"><thead><tr><th>Ngựa (tổng)</th>${Array.from({ length: 12 }, (_, i) => `<th class="n">${i + 1}</th>`).join("")}</tr></thead><tbody><tr><td>Số kết quả thuận lợi</td>${Array.from({ length: 12 }, (_, i) => `<td class="n">${i ? 6 - Math.abs(i + 1 - 7) : 0}</td>`).join("")}</tr><tr><td>Xác suất mỗi lần gieo</td>${Array.from({ length: 12 }, (_, i) => `<td class="n">${i ? fr(6 - Math.abs(i + 1 - 7), 36) : "0"}</td>`).join("")}</tr></tbody></table></div><p>Trong 36 kết quả đồng khả năng, tổng 7 có 6 kết quả nên ngựa số 7 được đi nhiều nhất. Ngựa số 1 không bao giờ được đi: “tổng bằng 1” là <b>sự kiện không thể</b>.</p>`); };
   const paint = () => {
     for (let s = 1; s <= 12; s++) { const l = $(`[data-l="${s}"]`, race); l.querySelector(".rh").style.setProperty("--p", st.pos[s] / st.len); l.querySelector(".rt").style.setProperty("--n", st.len); $(`[data-m="${s}"]`, race).textContent = st.moves[s]; l.classList.toggle("win", st.win === s); l.classList.toggle("pk", st.pick.has(s)); }
     const W = st.wins.map((w, s) => [s, w]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
@@ -6164,7 +6168,7 @@ function stRps(host, ctx) {
   function may() {
     body.innerHTML = `<div class="lab-2col sec"><div class="lab-side">
         <div class="rps-vs" data-vs><span class="rps-h q">?<small>Bạn A</small></span><b>vs</b><span class="rps-h q">?<small>Bạn B</small></span></div>
-        <div><label class="f" for="rpsev">Biến cố E</label><select id="rpsev">${EVS.map(([v, t]) => `<option value="${v}"${v === st.ev ? " selected" : ""}>${t}</option>`).join("")}</select></div>
+        <div><label class="f" for="rpsev">Sự kiện</label><select id="rpsev">${EVS.map(([v, t]) => `<option value="${v}"${v === st.ev ? " selected" : ""}>${t}</option>`).join("")}</select></div>
         <div class="lab-btns"><button type="button" class="btn pri" data-r="1">Oẳn tù tì!</button><button type="button" class="btn" data-r="10">10 ván</button><button type="button" class="btn" data-r="100">100 ván</button><button type="button" class="btn sun" data-r="1000">1 000 ván</button><button type="button" class="btn sm" data-r="0" aria-label="Làm lại">↺</button></div>
         <p class="lab-note">Mỗi bạn ra Búa, Kéo hoặc Bao một cách ngẫu nhiên. Búa thắng Kéo, Kéo thắng Bao, Bao thắng Búa.</p>
       </div><div class="lab-main"><div class="lab-stat" data-stat aria-live="polite"></div><div class="scroll"><table class="rps-t" data-t></table></div><div class="fig" data-fig style="min-height:200px"></div></div></div>`;
@@ -6175,7 +6179,7 @@ function stRps(host, ctx) {
       const tag = (a, b) => (a === b ? ["Hòa", "rt-d"] : rpsWin(a, b) ? ["A thắng", "rt-a"] : ["B thắng", "rt-b"]);
       $("[data-t]", body).innerHTML = `<caption class="sr">9 kết quả có thể của một ván</caption><thead><tr><th scope="col">A \\ B</th>${RPS.map((x) => `<th scope="col">${x[2]} ${x[1]}</th>`).join("")}</tr></thead><tbody>${RPS.map((x, a) => `<tr><th scope="row">${x[2]} ${x[1]}</th>${RPS.map((y, b) => { const [t, c] = tag(a, b); return `<td class="${c}${E()[2](a, b) ? " fv" : ""}${st.last && st.last[0] === a && st.last[1] === b ? " ls" : ""}"><b>${t}</b><span>${st.M[a][b]} ván</span></td>`; }).join("")}</tr>`).join("")}</tbody>`;
       const kk = k(), f = st.n ? kk / st.n : null;
-      $("[data-stat]", body).innerHTML = `<div class="lab-kpi"><div><b>${vn(st.n)}</b><small>số ván n</small></div><div><b>${vn(kk)}</b><small>lần E xảy ra k</small></div><div><b style="color:#0F766E">${f == null ? "–" : vn(f, 3)}</b><small>xác suất thực nghiệm ${fxh("{{k|n}}")}</small></div><div><b style="color:#C2410C">${fxh("{{1|3}}")}</b><small>xác suất P(E)</small></div></div><p>Một ván có <b>9 kết quả</b> đồng khả năng (bảng bên dưới). E có 3 kết quả thuận lợi (ô viền xanh) nên P(E) = ${fxh("{{3|9}} = {{1|3}}")}: hòa, A thắng, B thắng có khả năng như nhau – trò chơi công bằng.</p>`;
+      $("[data-stat]", body).innerHTML = `<div class="lab-kpi"><div><b>${vn(st.n)}</b><small>số ván n</small></div><div><b>${vn(kk)}</b><small>lần sự kiện xảy ra k</small></div><div><b style="color:#0F766E">${f == null ? "–" : vn(f, 3)}</b><small>xác suất thực nghiệm ${fxh("{{k|n}}")}</small></div><div><b style="color:#C2410C">${fxh("{{1|3}}")}</b><small>mức tham chiếu</small></div></div><p>Một ván có <b>9 kết quả</b> đồng khả năng (bảng bên dưới). Sự kiện có 3 kết quả thuận lợi (ô viền xanh) nên mức tham chiếu là ${fxh("{{3|9}} = {{1|3}}")}: hòa, A thắng, B thắng có khả năng như nhau – trò chơi công bằng.</p>`;
       drawC();
     };
     const run = (t) => { for (let i = 0; i < t; i++) { const a = Math.floor(R() * 3), b = Math.floor(R() * 3); st.M[a][b]++; st.n++; st.last = [a, b]; if (st.n <= 40 || st.n % 5 === 0 || i === t - 1) st.hist.push([st.n, k() / st.n]); } $("[data-vs]", body).innerHTML = `${hand(st.last[0], REDUCE ? "" : "pop")}<b>vs</b>${hand(st.last[1], REDUCE ? "" : "pop")}`; sfx(t === 1 ? "spin" : "tick"); paint(); };
@@ -6268,7 +6272,7 @@ const LAB_ST = ([
   { id: "tower", ten: "Tháp tổng hai xúc xắc", sub: "36 kết quả đồng khả năng xếp thành tháp, so với kết quả gieo thật.", g: [9], m: stTower, c: ["#FEF3C7", "#FDE68A"],
     tips: ["Hỏi: tổng nào dễ xuất hiện nhất? Các tổng từ 2 đến 12 có cùng khả năng không?", "Mỗi ô của tháp là một cặp (xúc xắc 1, xúc xắc 2); đếm số ô của từng cột để tính xác suất.", "Gieo 1 000 lần: cột cam (xác suất thực nghiệm) gần chạm đỉnh tháp (xác suất)."] },
   { id: "race", ten: "Đua ngựa xúc xắc", sub: "Toán 6: các kết quả có thể của tổng hai xúc xắc là 2, 3, …, 12; ngựa số 1 (tổng = 1) không bao giờ được đi. Trò chơi cả lớp: ngựa nào hay về nhất?", lb: "Toán 6 (Bài 42) · Toán 9", lv: "chuan", g: GR, m: stRace, c: ["#DCFCE7", "#BBF7D0"],
-    tips: ["Chia lớp thành các đội, mỗi đội chọn một hoặc hai con ngựa trước khi đua.", "Sau vài cuộc đua, hỏi: ngựa nào thắng nhiều? Ngựa số 1 có bao giờ được đi? (biến cố không thể)", "Mở mục “Vì sao?” để đếm số kết quả thuận lợi cho từng tổng trong 36 kết quả."] },
+    tips: ["Chia lớp thành các đội, mỗi đội chọn một hoặc hai con ngựa trước khi đua.", "Sau vài cuộc đua, hỏi: ngựa nào thắng nhiều? Ngựa số 1 có bao giờ được đi? (sự kiện không thể)", "Mở mục “Vì sao?” để đếm số kết quả thuận lợi cho từng tổng trong 36 kết quả."] },
   { id: "secret", ten: "Nắp chai bí mật", sub: "Ước lượng một xác suất chưa biết bằng thực nghiệm; gộp kết quả các nhóm.", lb: "Toán 6 · Bài 43", lv: "chuan", ok: true, g: [6, 7, 8], m: stSecret, c: ["#FEE2E2", "#FECACA"],
     tips: ["Nắp chai không cân đối: không ai biết trước xác suất rơi ngửa, chỉ ước lượng được bằng thực nghiệm.", "Cho lớp dự đoán, rồi tung 10, 100, 1 000 lần; nhận xét xác suất thực nghiệm thay đổi thế nào.", "Bấm “6 nhóm × 30 lần”: các nhóm ra kết quả khác nhau, gộp lại thường gần xác suất hơn (Toán 8, Bài 32)."] },
   { id: "tree", ten: "Rút hai viên bi – sơ đồ cây", sub: "Có hoàn lại, không hoàn lại; mỗi lần rút sáng một nhánh cây.", g: [9], m: stTree, c: ["#EDE9FE", "#DDD6FE"],
@@ -6284,7 +6288,7 @@ const LAB_ST = ([
   { id: "fair", ten: "Trò chơi có công bằng không?", sub: "6 luật chơi với đồng xu, xúc xắc: dự đoán, chơi thử, rồi đếm các kết quả có thể.", g: [8, 9], m: stFair, c: ["#CCFBF1", "#A7F3D0"],
     tips: ["Đọc luật, cho cả lớp biểu quyết “công bằng” hay “không công bằng” trước khi chơi.", "Chơi 100 rồi 1 000 ván: xác suất thực nghiệm thắng của hai bạn có gần nhau không?", "Mở “Đếm các kết quả có thể”: mỗi ô là một kết quả đồng khả năng, đếm ô A và ô B rồi so sánh P(A), P(B) (Toán 9, Bài 26)."] },
   { id: "custom", ten: "Thí nghiệm tự chọn", sub: "Xúc xắc, đồng xu, túi bóng, vòng quay, phép thử hai bước, lai đậu Hà Lan.", lb: "Toán 6–9", lv: "chuan", g: GR, m: stCustom, c: ["#FFEDD5", "#FED7AA"],
-    tips: ["Chọn nhanh tình huống trong SGK, sửa tham số theo bài của lớp.", "Chọn các kết quả thuận lợi cho biến cố E, bấm 1 000 lần và so sánh với xác suất."] },
+    tips: ["Chọn nhanh tình huống trong SGK, sửa tham số theo bài của lớp.", "Chọn các kết quả thuận lợi cho sự kiện, bấm 1 000 lần và so sánh với mức tham chiếu."] },
   { id: "space3d", ten: "Không gian mẫu 3D", sub: "Lưới 36 kết quả nổi khối, tô các kết quả thuận lợi.", g: [9], m: stSpace3d, c: ["#F1F5F9", "#E2E8F0"],
     tips: ["Chọn biến cố, kéo thanh k: các ô nhô cao là kết quả thuận lợi.", "Xoay lưới để học sinh đếm n(Ω) và số kết quả thuận lợi."] },
   { id: "qt", ten: "Bốc thăm xã, phường Quảng Trị", sub: "78 xã, phường thật: chọn ngẫu nhiên theo đơn vị hoặc theo người dân.", g: [8, 9], m: stQT, c: ["#ECFDF5", "#D1FAE5"],
@@ -6353,7 +6357,7 @@ const bindPisaBar = (root) => {
   allBtn.onclick = () => { showAll = !showAll; if (showAll) active = 0; sync(); };
 };
 const authenticTaskHTML = (ctxLabel, inpId) => `<details class="atask" aria-label="Khung thiết kế nhiệm vụ thực tế dành cho giáo viên">
-  <summary><span class="at-badge">SEA-PLM · Giáo viên</span><span>Khung thiết kế nhiệm vụ thực tế (5 tiêu chí Authentic Task)</span><span class="at-caret" aria-hidden="true"></span></summary>
+  <summary><span class="at-badge">PISA · Giáo viên</span><span>Khung thiết kế nhiệm vụ thực tế (5 tiêu chí Authentic Task)</span><span class="at-caret" aria-hidden="true"></span></summary>
   <div class="atask-body">
     <div class="atask-meta"><span class="at-badge">Sự không chắc chắn &amp; Dữ liệu</span><span class="at-ctx">Bối cảnh: Cá nhân / Xã hội / Khoa học${ctxLabel ? ` · ${esc(ctxLabel)}` : ""}</span></div>
     <div class="atask-grid">
@@ -6429,12 +6433,12 @@ function mountXaLab(host) {
   host.innerHTML = `<div class="lab2">
     <div class="ctl">
       <div><label class="f">Cách chọn</label><div class="seg" role="group" aria-label="Cách chọn"><button type="button" data-mode="dv">Bốc 1 trong 78 thẻ</button><button type="button" data-mode="nd">Chọn 1 người dân</button></div></div>
-      <div><label class="f" for="xaev">Biến cố E</label><select id="xaev">${XA_EV.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select></div>
+      <div><label class="f" for="xaev">Sự kiện</label><select id="xaev">${XA_EV.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join("")}</select></div>
       <div class="row"><button type="button" class="btn sm pri" data-r="1">Bốc 1 lần</button><button type="button" class="btn sm" data-r="10">10 lần</button><button type="button" class="btn sm" data-r="100">100 lần</button><button type="button" class="btn sm" data-r="1000">1 000 lần</button><button type="button" class="btn sm" data-r="0" aria-label="Làm lại">↺</button></div>
       <div class="card78" data-last aria-live="polite"></div>
       <div class="kpi" data-kpi></div>
     </div>
-    <div><div class="legend"><span><i style="border-color:${C.pep}"></i>xác suất thực nghiệm {{k|n}} sau mỗi lần</span><span><i class="d" style="border-color:${C.acc}"></i>xác suất P(E)</span></div><div class="fig" data-fig style="min-height:260px"></div><div data-explain class="explain"></div></div></div>`;
+    <div><div class="legend"><span><i style="border-color:${C.pep}"></i>xác suất thực nghiệm {{k|n}} sau mỗi lần</span><span><i class="d" style="border-color:${C.acc}"></i>mức tham chiếu</span></div><div class="fig" data-fig style="min-height:260px"></div><div data-explain class="explain"></div></div></div>`;
   host.innerHTML = host.innerHTML.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m));
   const fig = $("[data-fig]", host), sel = $("#xaev", host);
   // trọng số khi chọn một người dân: tích lũy theo dân số
@@ -6447,12 +6451,12 @@ function mountXaLab(host) {
     const T = theo(), f = E()[2];
     $$("[data-mode]", host).forEach((b) => b.setAttribute("aria-pressed", b.dataset.mode === st.mode));
     sel.value = st.ev;
-    $("[data-last]", host).innerHTML = last == null ? `<span class="src" style="font-style:normal">Bấm “Bốc 1 lần” để rút thẻ.</span>` : `<small>Lần ${vn(n)} · ${st.mode === "dv" ? "thẻ rút được" : "người dân được chọn sống ở"}</small><b>${esc(s.cats[last])}</b><span>${vn(s.v[last])} người · ${vn(s.dt[last])} km²</span><span class="chip ${f(last, s) ? "nls" : ""}">${f(last, s) ? "E xảy ra" : "E không xảy ra"}</span>`;
-    $("[data-kpi]", host).innerHTML = `<div><b>${vn(n)}</b><small>số lần bốc n</small></div><div><b>${vn(k)}</b><small>số lần E xảy ra k</small></div><div><b style="color:${C.pep}">${n ? vn(k / n, 3) : "–"}</b><small>xác suất thực nghiệm {{k|n}}</small></div><div><b style="color:${C.acc}">${vn(T.p, 3)}</b><small>xác suất P(E)</small></div>`.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m));
+    $("[data-last]", host).innerHTML = last == null ? `<span class="src" style="font-style:normal">Bấm “Bốc 1 lần” để rút thẻ.</span>` : `<small>Lần ${vn(n)} · ${st.mode === "dv" ? "thẻ rút được" : "người dân được chọn sống ở"}</small><b>${esc(s.cats[last])}</b><span>${vn(s.v[last])} người · ${vn(s.dt[last])} km²</span><span class="chip ${f(last, s) ? "nls" : ""}">${f(last, s) ? "Sự kiện xảy ra" : "Sự kiện không xảy ra"}</span>`;
+    $("[data-kpi]", host).innerHTML = `<div><b>${vn(n)}</b><small>số lần bốc n</small></div><div><b>${vn(k)}</b><small>số lần sự kiện xảy ra k</small></div><div><b style="color:${C.pep}">${n ? vn(k / n, 3) : "–"}</b><small>xác suất thực nghiệm {{k|n}}</small></div><div><b style="color:${C.acc}">${vn(T.p, 3)}</b><small>mức tham chiếu</small></div>`.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m));
     const pdv = T.I.length / N, pnd = T.I.reduce((x, i) => x + s.v[i], 0) / POP;
     $("[data-explain]", host).innerHTML = st.mode === "dv"
-      ? `<p><b>78 thẻ giống nhau</b> nên 78 kết quả đồng khả năng. E có <b>${T.a}</b> kết quả thuận lợi, vì vậy P(E) = ${mh(frFull(T.a, N))} ≈ ${vn(pdv, 3)} (lớp 8: xác suất bằng tỉ số). Bốc càng nhiều lần, xác suất thực nghiệm {{k|n}} càng gần P(E) (lớp 6, lớp 8).</p>`.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m))
-      : `<p><b>Chọn ngẫu nhiên một người</b> trong ${vn(POP)} người dân: mỗi người đồng khả năng, nhưng <b>các đơn vị không còn đồng khả năng</b> – đơn vị đông dân dễ được chọn hơn. P(E) = ${mh(`{{${vn(T.a)}|${vn(POP)}}}`)} ≈ ${vn(pnd, 3)}, khác với ${vn(pdv, 3)} khi bốc thẻ đơn vị (lớp 9: chọn đúng mô hình xác suất).</p>`;
+      ? `<p><b>78 thẻ giống nhau</b> nên 78 kết quả đồng khả năng. Sự kiện có <b>${T.a}</b> kết quả thuận lợi, vì vậy mức tham chiếu là ${mh(frFull(T.a, N))} ≈ ${vn(pdv, 3)} (lớp 8: xác suất bằng tỉ số). Bốc càng nhiều lần, xác suất thực nghiệm {{k|n}} càng ổn định quanh mức tham chiếu (lớp 6, lớp 8).</p>`.replace(/\{\{([^|{}]*)\|([^{}]*)\}\}/g, (m) => mh(m))
+      : `<p><b>Chọn ngẫu nhiên một người</b> trong ${vn(POP)} người dân: mỗi người đồng khả năng, nhưng <b>các đơn vị không còn đồng khả năng</b> – đơn vị đông dân dễ được chọn hơn. Mức tham chiếu là ${mh(`{{${vn(T.a)}|${vn(POP)}}}`)} ≈ ${vn(pnd, 3)}, khác với ${vn(pdv, 3)} khi bốc thẻ đơn vị (lớp 9: chọn đúng mô hình xác suất).</p>`;
     draw();
   };
   const run = (t) => { const f = E()[2]; for (let i = 0; i < t; i++) { const j = drawOne(); n++; if (f(j, s)) k++; last = j; if (n <= 40 || n % 5 === 0 || i === t - 1) hist.push([n, k / n]); } upd(); };
@@ -6669,10 +6673,10 @@ PAGES.nhap = (main) => {
         const keys = Object.keys(cnt), n = keys.reduce((a, k) => a + cnt[k], 0);
         if (!n) { RES.innerHTML = note("Chưa có dữ liệu. Nhập kết quả hoặc chọn một ví dụ."); return; }
         const sel = new Set((S.tsSel || []).filter((k) => keys.includes(k))); const k = keys.filter((x) => sel.has(x)).reduce((a, x) => a + cnt[x], 0);
-        RES.innerHTML = `<h2 style="margin-top:0">Kết quả</h2><div class="stats"><div><div class="stat">${vn(n)}</div><small>tổng số lần thực hiện n</small></div><div><div class="stat">${keys.length}</div><small>kết quả khác nhau</small></div><div><div class="stat" style="color:var(--pepper)">${n ? vn(k / n, 3) : "–"}</div><small>xác suất thực nghiệm của E</small></div></div>
-          <p style="margin:12px 0 4px"><b>Chọn các kết quả làm biến cố E xảy ra:</b></p><div class="ev-list">${keys.map((x) => `<label><input type="checkbox" value="${esc(x)}" ${sel.has(x) ? "checked" : ""}> ${esc(x)}</label>`).join("")}</div>
+        RES.innerHTML = `<h2 style="margin-top:0">Kết quả</h2><div class="stats"><div><div class="stat">${vn(n)}</div><small>tổng số lần thực hiện n</small></div><div><div class="stat">${keys.length}</div><small>kết quả khác nhau</small></div><div><div class="stat" style="color:var(--pepper)">${n ? vn(k / n, 3) : "–"}</div><small>xác suất thực nghiệm của sự kiện</small></div></div>
+          <p style="margin:12px 0 4px"><b>Chọn các kết quả làm sự kiện xảy ra:</b></p><div class="ev-list">${keys.map((x) => `<label><input type="checkbox" value="${esc(x)}" ${sel.has(x) ? "checked" : ""}> ${esc(x)}</label>`).join("")}</div>
           <div style="margin-top:12px">${hbars(keys.map((x) => ({ l: x, v: cnt[x], ev: sel.has(x), t: `${cnt[x]} · ${vn(cnt[x] / n, 2)}` })))}</div>
-          <div class="ok" style="margin-top:10px">Biến cố E xảy ra k = ${vn(k)} lần trong n = ${vn(n)} lần. Xác suất thực nghiệm của E = ${mh(fr(k, n, false))}${simp(k, n)[1] !== n && k ? " = " + mh(fr(k, n)) : ""} ≈ ${vn(k / n, 3)} = ${pct(k / n)}.</div>
+          <div class="ok" style="margin-top:10px">Sự kiện xảy ra k = ${vn(k)} lần trong n = ${vn(n)} lần. Xác suất thực nghiệm của sự kiện = ${mh(fr(k, n, false))}${simp(k, n)[1] !== n && k ? " = " + mh(fr(k, n)) : ""} ≈ ${vn(k / n, 3)} = ${pct(k / n)}.</div>
           <table class="tbl" style="margin-top:10px"><thead><tr><th>Kết quả</th><th class="n">Số lần</th><th class="n">Xác suất thực nghiệm</th></tr></thead><tbody>${keys.map((x) => `<tr><td>${esc(x)}</td><td class="n">${vn(cnt[x])}</td><td class="n">${vn(cnt[x] / n, 3)}</td></tr>`).join("")}</tbody></table>`;
         $$(".ev-list input", RES).forEach((c) => (c.onchange = () => { S.tsSel = $$(".ev-list input", RES).filter((x) => x.checked).map((x) => x.value); save(); calc(); }));
       }
@@ -6685,18 +6689,18 @@ PAGES.nhap = (main) => {
         const rows = parseKV(S.ts, []).map(([k, v]) => [k, Math.round(v)]), n = rows.reduce((a, r) => a + r[1], 0);
         if (!n) { RES.innerHTML = note("Chưa có dữ liệu."); return; }
         const sel = new Set((S.tsSel || []).filter((k) => rows.some((r) => r[0] === k))); const k = rows.filter((r) => sel.has(r[0])).reduce((a, r) => a + r[1], 0);
-        RES.innerHTML = `<h2 style="margin-top:0">Kết quả</h2><p><b>Chọn loại thuận lợi cho biến cố E:</b></p><div class="ev-list">${rows.map((r) => `<label><input type="checkbox" value="${esc(r[0])}" ${sel.has(r[0]) ? "checked" : ""}> ${esc(r[0])}</label>`).join("")}</div>
-          <div class="stats" style="margin-top:10px"><div><div class="stat">${vn(n)}</div><small>số kết quả có thể</small></div><div><div class="stat">${vn(k)}</div><small>kết quả thuận lợi cho E</small></div><div><div class="stat" style="color:var(--pepper)">${vn(k / n, 3)}</div><small>P(E)</small></div></div>
-          <ol class="ok" style="margin-top:10px"><li>Có ${vn(n)} kết quả có thể (mỗi đối tượng là một kết quả).</li><li>Chọn ngẫu nhiên nên các kết quả đồng khả năng.</li><li>Có ${vn(k)} kết quả thuận lợi cho E.</li><li>P(E) = ${mh(frFull(k, n))} ≈ ${vn(k / n, 3)} = ${pct(k / n)}.</li></ol>
+        RES.innerHTML = `<h2 style="margin-top:0">Kết quả</h2><p><b>Chọn loại thuận lợi cho sự kiện:</b></p><div class="ev-list">${rows.map((r) => `<label><input type="checkbox" value="${esc(r[0])}" ${sel.has(r[0]) ? "checked" : ""}> ${esc(r[0])}</label>`).join("")}</div>
+          <div class="stats" style="margin-top:10px"><div><div class="stat">${vn(n)}</div><small>số kết quả có thể</small></div><div><div class="stat">${vn(k)}</div><small>kết quả thuận lợi cho sự kiện</small></div><div><div class="stat" style="color:var(--pepper)">${vn(k / n, 3)}</div><small>tỉ số</small></div></div>
+          <ol class="ok" style="margin-top:10px"><li>Có ${vn(n)} kết quả có thể (mỗi đối tượng là một kết quả).</li><li>Chọn ngẫu nhiên nên các kết quả đồng khả năng.</li><li>Có ${vn(k)} kết quả thuận lợi cho sự kiện.</li><li>Tỉ số = ${mh(frFull(k, n))} ≈ ${vn(k / n, 3)} = ${pct(k / n)}.</li></ol>
           ${hbars(rows.map((r) => ({ l: r[0], v: r[1], ev: sel.has(r[0]), t: `${vn(r[1])} · ${vn(r[1] / n, 3)}` })))}
-          ${rows.length > 1 ? `<p class="note" style="margin-top:10px">Lưu ý: chỉ có ${rows.length} loại nhưng ${rows.length} loại này <b>không đồng khả năng</b> (số lượng khác nhau), nên không thể nói P(E) = ${mh(fr(sel.size || 1, rows.length))}.</p>` : ""}`;
+          ${rows.length > 1 ? `<p class="note" style="margin-top:10px">Lưu ý: chỉ có ${rows.length} loại nhưng ${rows.length} loại này <b>không đồng khả năng</b> (số lượng khác nhau), nên không thể nói tỉ số là ${mh(fr(sel.size || 1, rows.length))}.</p>` : ""}`;
         $$(".ev-list input", RES).forEach((c) => (c.onchange = () => { S.tsSel = $$(".ev-list input", RES).filter((x) => x.checked).map((x) => x.value); save(); calc(); }));
       }
     },
     kg() {
       const EX = [["Quay tấm bìa 4 phần hai lần (Toán 9)", { A: "1, 2, 3, 4", B: "1, 2, 3, 4", same: false, rule: "sum", rv: "5" }], ["Xúc xắc và đồng xu", { A: "1, 2, 3, 4, 5, 6", B: "S, N", same: false, rule: "has", rv: "S" }], ["Rút 2 trong 4 bóng không hoàn lại", { A: "1, 2, 3, 4", B: "", same: true, replace: false, rule: "sum", rv: "5" }], ["Hai xúc xắc, tổng bằng 7", { A: "1, 2, 3, 4, 5, 6", B: "1, 2, 3, 4, 5, 6", same: false, rule: "sum", rv: "7" }]];
       IN.innerHTML = `<label class="f" for="n-A">Kết quả của hành động 1</label><input id="n-A" type="text" data-k="A"><label class="row" style="margin-top:8px"><input type="checkbox" data-k="same"> Hành động 2 lấy từ cùng tập trên</label><label class="row"><input type="checkbox" data-k="replace"> Có hoàn lại</label><label class="f" for="n-B" style="margin-top:8px">Kết quả của hành động 2</label><input id="n-B" type="text" data-k="B">
-        <div class="grid2" style="margin-top:8px"><div><label class="f" for="n-rule">Biến cố E</label><select id="n-rule" data-k="rule"><option value="sum">Tổng hai số bằng …</option><option value="sumge">Tổng hai số lớn hơn hoặc bằng …</option><option value="prod">Tích hai số bằng …</option><option value="eq">Hai kết quả giống nhau</option><option value="has">Có kết quả …</option><option value="first">Kết quả lần 1 là …</option></select></div><div><label class="f" for="n-rv">Giá trị …</label><input id="n-rv" type="text" data-k="rv"></div></div>${ex(EX)}`;
+        <div class="grid2" style="margin-top:8px"><div><label class="f" for="n-rule">Sự kiện</label><select id="n-rule" data-k="rule"><option value="sum">Tổng hai số bằng …</option><option value="sumge">Tổng hai số lớn hơn hoặc bằng …</option><option value="prod">Tích hai số bằng …</option><option value="eq">Hai kết quả giống nhau</option><option value="has">Có kết quả …</option><option value="first">Kết quả lần 1 là …</option></select></div><div><label class="f" for="n-rv">Giá trị …</label><input id="n-rv" type="text" data-k="rv"></div></div>${ex(EX)}`;
       bindEx(EX); bindAll(calc);
       function calc() {
         const A = parseList(S.A).slice(0, 15), B = S.same ? A : parseList(S.B).slice(0, 15);
@@ -6706,20 +6710,20 @@ PAGES.nhap = (main) => {
         let n = 0, k = 0, fav = [];
         const tb = `<table class="omega"><thead><tr><th>Lần 1 \\ Lần 2</th>${B.map((b) => `<th>${esc(b)}</th>`).join("")}</tr></thead><tbody>${A.map((a, i) => `<tr><th>${esc(a)}</th>${B.map((b, j) => { if (S.same && !S.replace && i === j) return `<td class="x">✕</td>`; n++; const f = ok(a, b); if (f) { k++; fav.push(`(${a}, ${b})`); } return `<td class="${f ? "on" : ""}" style="cursor:default">(${esc(a)}, ${esc(b)})</td>`; }).join("")}</tr>`).join("")}</tbody></table>`;
         const lab = { sum: `Tổng hai số bằng ${rv}`, sumge: `Tổng hai số lớn hơn hoặc bằng ${rv}`, prod: `Tích hai số bằng ${rv}`, eq: "Hai kết quả giống nhau", has: `Có kết quả ${rv}`, first: `Kết quả lần 1 là ${rv}` }[S.rule];
-        RES.innerHTML = `<h2 style="margin-top:0">Bảng các kết quả có thể</h2><div class="scroll">${tb}</div><div class="stats" style="margin-top:10px"><div><div class="stat">${n}</div><small>số phần tử của Ω</small></div><div><div class="stat">${k}</div><small>kết quả thuận lợi</small></div><div><div class="stat" style="color:var(--pepper)">${vn(k / n, 3)}</div><small>P(E)</small></div></div>
-          <ol class="ok" style="margin-top:10px"><li>Ω có ${n} phần tử${S.same && !S.replace ? " (không hoàn lại: bỏ các cặp trùng nhau)" : ""}.</li><li>Các kết quả đồng khả năng (chọn ngẫu nhiên).</li><li>E: “${esc(lab)}” có ${k} kết quả thuận lợi${k ? ": " + esc(fav.slice(0, 24).join("; ")) + (fav.length > 24 ? "; …" : "") : ""}.</li><li>P(E) = ${mh(frFull(k, n))} ≈ ${vn(k / n, 3)}.</li></ol>`;
+        RES.innerHTML = `<h2 style="margin-top:0">Bảng các kết quả có thể</h2><div class="scroll">${tb}</div><div class="stats" style="margin-top:10px"><div><div class="stat">${n}</div><small>số phần tử của Ω</small></div><div><div class="stat">${k}</div><small>kết quả thuận lợi</small></div><div><div class="stat" style="color:var(--pepper)">${vn(k / n, 3)}</div><small>tỉ số</small></div></div>
+          <ol class="ok" style="margin-top:10px"><li>Ω có ${n} phần tử${S.same && !S.replace ? " (không hoàn lại: bỏ các cặp trùng nhau)" : ""}.</li><li>Các kết quả đồng khả năng (chọn ngẫu nhiên).</li><li>Sự kiện “${esc(lab)}” có ${k} kết quả thuận lợi${k ? ": " + esc(fav.slice(0, 24).join("; ")) + (fav.length > 24 ? "; …" : "") : ""}.</li><li>Tỉ số = ${mh(frFull(k, n))} ≈ ${vn(k / n, 3)}.</li></ol>`;
       }
     },
     dd() {
       const EX = [["Linh kiện: 62/100, dự báo 120", { k: "62", n: "100", N: "120" }], ["Điều hòa: 595/600, lô 1 500", { k: "595", n: "600", N: "1500" }], ["Mưa tháng 10 Đông Hà: 20,4/31, đi 5 ngày", { k: "20,4", n: "31", N: "5" }]];
-      IN.innerHTML = `<div class="grid2"><div><label class="f" for="n-k">Số lần biến cố E xảy ra (k)</label><input id="n-k" type="text" inputmode="decimal" data-k="k"></div><div><label class="f" for="n-n">Số lần thực nghiệm, theo dõi (n)</label><input id="n-n" type="text" inputmode="decimal" data-k="n"></div></div><label class="f" for="n-N" style="margin-top:8px">Số lần thực hiện cần dự báo (N)</label><input id="n-N" type="text" inputmode="decimal" data-k="N">${ex(EX)}`;
+      IN.innerHTML = `<div class="grid2"><div><label class="f" for="n-k">Số lần sự kiện xảy ra (k)</label><input id="n-k" type="text" inputmode="decimal" data-k="k"></div><div><label class="f" for="n-n">Số lần thực nghiệm, theo dõi (n)</label><input id="n-n" type="text" inputmode="decimal" data-k="n"></div></div><label class="f" for="n-N" style="margin-top:8px">Số lần thực hiện cần dự báo (N)</label><input id="n-N" type="text" inputmode="decimal" data-k="N">${ex(EX)}`;
       bindEx(EX); bindAll(calc);
       function calc() {
         const f = (x) => parseFloat(String(x).replace(/\s/g, "").replace(",", ".")), k = f(S.k), n = f(S.n), N = f(S.N);
         if (!(n > 0) || !(k >= 0) || k > n) { RES.innerHTML = note("Cần 0 ≤ k ≤ n và n > 0.", "bad"); return; }
         const p = k / n;
-        RES.innerHTML = `<h2 style="margin-top:0">Ước lượng và dự báo</h2><div class="stats"><div><div class="stat">${vn(p, 3)}</div><small>P(E) ≈ k/n</small></div><div><div class="stat">${pct(p)}</div><small>tỉ số phần trăm</small></div><div><div class="stat" style="color:var(--pepper)">${N > 0 ? vn(N * p, 1) : "–"}</div><small>số lần dự báo trong N lần</small></div></div>
-          <ol class="ok" style="margin-top:10px"><li>Xác suất thực nghiệm của E: ${mh(`{{${S.k}|${S.n}}}`)} ≈ ${vn(p, 3)}.</li><li>Ước lượng P(E) ≈ ${vn(p, 3)}.</li>${N > 0 ? `<li>Dự báo số lần E xảy ra trong ${vn(N)} lần: ${vn(N)} · ${vn(p, 3)} ≈ ${vn(N * p, 1)} → khoảng <b>${vn(Math.round(N * p))}</b> lần.</li>` : ""}</ol><p class="note">Dự báo chỉ là ước lượng; n càng lớn, ước lượng càng đáng tin.</p>`;
+        RES.innerHTML = `<h2 style="margin-top:0">Ước lượng và dự báo</h2><div class="stats"><div><div class="stat">${vn(p, 3)}</div><small>xác suất thực nghiệm k/n</small></div><div><div class="stat">${pct(p)}</div><small>tỉ số phần trăm</small></div><div><div class="stat" style="color:var(--pepper)">${N > 0 ? vn(N * p, 1) : "–"}</div><small>số lần dự báo trong N lần</small></div></div>
+          <ol class="ok" style="margin-top:10px"><li>Xác suất thực nghiệm của sự kiện: ${mh(`{{${S.k}|${S.n}}}`)} ≈ ${vn(p, 3)}.</li><li>Ước lượng khả năng xảy ra của sự kiện: khoảng ${vn(p, 3)}.</li>${N > 0 ? `<li>Dự báo số lần sự kiện xảy ra trong ${vn(N)} lần: ${vn(N)} · ${vn(p, 3)} ≈ ${vn(N * p, 1)} → khoảng <b>${vn(Math.round(N * p))}</b> lần.</li>` : ""}</ol><p class="note">Dự báo chỉ là ước lượng; n càng lớn, ước lượng càng đáng tin.</p>`;
       }
     },
     qt() {
@@ -6749,7 +6753,7 @@ PAGES.nhap = (main) => {
         } else if (s.id === "xa78") {
           const lo = S.xaLoai == null ? "P" : S.xaLoai, min = +(S.xaMin || 0);
           const I = s.cats.map((_, i) => i).filter((i) => (!lo || s.loai[i] === lo) && s.v[i] >= min * 1000);
-          body = `<p>Bốc thăm một trong 78 thẻ giống nhau (78 kết quả đồng khả năng). Biến cố E: đơn vị thuộc loại và có dân số từ ngưỡng đã chọn.</p><div class="grid2"><div><label class="f">Loại đơn vị</label><select data-xl><option value="">Bất kì</option><option value="P">Phường</option><option value="X">Xã</option><option value="Đ">Đặc khu</option></select></div><div><label class="f">Dân số từ (nghìn người)</label><input type="number" min="0" max="80" step="1" data-xm value="${min}"></div></div><div class="ok" style="margin-top:8px">E có ${I.length} kết quả thuận lợi: P(E) = ${mh(frFull(I.length, 78))} ≈ ${vn(I.length / 78, 3)}</div><p class="src" style="font-style:normal">${I.slice(0, 40).map((i) => `${esc(s.cats[i])} (${vn(s.v[i])})`).join("; ")}${I.length > 40 ? "; …" : ""}</p>`;
+          body = `<p>Bốc thăm một trong 78 thẻ giống nhau (78 kết quả đồng khả năng). Sự kiện: đơn vị thuộc loại và có dân số từ ngưỡng đã chọn.</p><div class="grid2"><div><label class="f">Loại đơn vị</label><select data-xl><option value="">Bất kì</option><option value="P">Phường</option><option value="X">Xã</option><option value="Đ">Đặc khu</option></select></div><div><label class="f">Dân số từ (nghìn người)</label><input type="number" min="0" max="80" step="1" data-xm value="${min}"></div></div><div class="ok" style="margin-top:8px">Sự kiện có ${I.length} kết quả thuận lợi: tỉ số = ${mh(frFull(I.length, 78))} ≈ ${vn(I.length / 78, 3)}</div><p class="src" style="font-style:normal">${I.slice(0, 40).map((i) => `${esc(s.cats[i])} (${vn(s.v[i])})`).join("; ")}${I.length > 40 ? "; …" : ""}</p>`;
         } else {
           const tot = s.tong, k = s.cats.map((c, i) => [c, i]).filter(([c]) => sel.has(c)).reduce((a, [, i]) => a + s.v[i], 0);
           body = `<p>Chọn ngẫu nhiên một ${DOI[s.id] || "đối tượng"}: ${vn(tot, tot % 1 ? 1 : 0)} kết quả đồng khả năng. Đánh dấu các nhóm thuận lợi cho biến cố:</p>${chk(s.cats)}<div class="ok" style="margin-top:8px">P = ${mh(fr(vn(k, k % 1 ? 1 : 0), vn(tot, tot % 1 ? 1 : 0), false))} ≈ ${vn(k / tot, 3)} = ${pct(k / tot)}</div>${hbars(s.cats.map((c, i) => ({ l: c, v: s.v[i], ev: sel.has(c), t: setLab(s, i) })))}${s.ghi ? `<p class="src" style="font-style:normal">${esc(s.ghi)}</p>` : ""}`;
