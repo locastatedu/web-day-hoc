@@ -2,8 +2,8 @@
  "ngay": "28/12/2026",
  "nhan": "2025–2026",
  "soBo": "Số liệu năm 2025 trong Niên giám là số sơ bộ",
- "nguonChu": "Niên giám Thống kê tỉnh Quảng Trị 2025, số liệu ngành Giáo dục năm học 2026 – 2027, báo cáo của Thống kê tỉnh",
- "note": "Từ ngày 01/7/2025, tỉnh Quảng Trị (mới) được thành lập trên cơ sở hợp nhất tỉnh Quảng Bình và tỉnh Quảng Trị (Nghị quyết 202/2025/QH15), có 78 đơn vị hành chính cấp xã (69 xã, 8 phường, 1 đặc khu Cồn Cỏ), không còn cấp huyện. Ứng dụng dùng số liệu của tỉnh mới: Niên giám Thống kê tỉnh Quảng Trị 2025 (năm 2025 là số sơ bộ), báo cáo của Thống kê tỉnh Quảng Trị, số liệu năm học 2026 – 2027 của ngành Giáo dục tỉnh và QCVN 02:2022/BXD (khí hậu trung bình nhiều năm).",
+ "nguonChu": "Niên giám Thống kê tỉnh Quảng Trị 2025, báo cáo KT-XH năm 2025 và 6 tháng 2026",
+ "note": "Từ ngày 01/7/2025, tỉnh Quảng Trị (mới) được thành lập trên cơ sở hợp nhất tỉnh Quảng Bình và tỉnh Quảng Trị (Nghị quyết 202/2025/QH15), có 78 đơn vị hành chính cấp xã (69 xã, 8 phường, 1 đặc khu Cồn Cỏ), không còn cấp huyện. Ứng dụng dùng số liệu của tỉnh mới: Niên giám Thống kê tỉnh Quảng Trị 2025 (năm 2025 là số sơ bộ), báo cáo của Thống kê tỉnh Quảng Trị và QCVN 02:2022/BXD (khí hậu trung bình nhiều năm).",
  "danso2": "Nghị quyết 202/2025/QH15 ghi quy mô dân số của tỉnh mới là 1 870 845 người – con số dùng khi sắp xếp đơn vị hành chính (tính cả dân số tạm trú quy đổi). Niên giám Thống kê ghi dân số trung bình năm 2025 là 1 594 134 người – chỉ tiêu thống kê. Hai con số khác nhau vì khác khái niệm; bài tập trong ứng dụng dùng dân số trung bình của Niên giám.",
  "srcs": {
   "ng25": {
@@ -20,11 +20,6 @@
    "t": "Thống kê tỉnh Quảng Trị, Thông cáo báo chí về tình hình kinh tế – xã hội quý II và 6 tháng đầu năm 2026 (công bố 08/7/2026)",
    "u": "https://thongkequangtri.nso.gov.vn/tinh-hinh-kinh-te-xa-hoi/15",
    "ngan": "Thông cáo báo chí 6 tháng đầu năm 2026 của Thống kê tỉnh Quảng Trị"
-  },
-  "kg26": {
-   "t": "Ngành Giáo dục Quảng Trị, số liệu khai giảng năm học 2026 – 2027 (05/9/2026), theo Báo Giáo dục và Thời đại",
-   "u": "https://giaoducthoidai.vn/dong-loat-to-chuc-khai-giang-nam-hoc-moi-2026-2027-tren-ca-nuoc-post790437.html",
-   "ngan": "Ngành Giáo dục Quảng Trị, khai giảng 05/9/2026"
   }
  },
  "sets": {
@@ -432,24 +427,24 @@
    }
   },
   "hocsinh": {
-   "ten": "Học sinh phổ thông năm học 2026 – 2027 theo cấp học",
-   "ky": "2026 – 2027",
+   "ten": "Học sinh phổ thông năm học 2025 – 2026 theo cấp học",
+   "ky": "2025 – 2026",
    "cats": [
     "Tiểu học",
     "THCS",
     "THPT"
    ],
    "v": [
-    147980,
-    123431,
-    61096
+    156628,
+    122129,
+    57643
    ],
-   "tong": 332507,
+   "tong": 336400,
    "src": {
-    "t": "Ngành Giáo dục Quảng Trị, số liệu khai giảng năm học 2026 – 2027 (05/9/2026), theo Báo Giáo dục và Thời đại: tiểu học 147 980, THCS 123 431, THPT 61 096 học sinh; ngoài ra có 88 589 trẻ mầm non và 6 554 học viên giáo dục thường xuyên",
-    "u": "https://giaoducthoidai.vn/dong-loat-to-chuc-khai-giang-nam-hoc-moi-2026-2027-tren-ca-nuoc-post790437.html"
+    "t": "Niên giám Thống kê tỉnh Quảng Trị 2025 (Thống kê tỉnh Quảng Trị, công bố tháng 9/2026), tr. 663; số sơ bộ",
+    "u": "https://thongkequangtri.nso.gov.vn/nien-giam-thong-ke/4"
    },
-   "ghi": "Số liệu đầu năm học của ngành Giáo dục. Bài báo ghi tổng 427 950 nhưng các cấp học cộng lại được 427 650, đúng bằng số Báo Nhân Dân đưa cùng ngày. Năm học 2025 – 2026, Niên giám Thống kê tỉnh Quảng Trị 2025 (tr. 663, số sơ bộ) ghi 336 400 học sinh phổ thông."
+   "ghi": "Số sơ bộ. Báo cáo tháng 12/2025 của Thống kê tỉnh ghi 336 395 học sinh; Niên giám công bố sau (tháng 9/2026) nên ứng dụng dùng số của Niên giám."
   },
   "giaovien": {
    "ten": "Giáo viên năm học 2025 – 2026 theo cấp học",
@@ -471,7 +466,7 @@
     "t": "Niên giám Thống kê tỉnh Quảng Trị 2025 (Thống kê tỉnh Quảng Trị, công bố tháng 9/2026), tr. 644 (mầm non) và tr. 661 (tiểu học, THCS, THPT); số sơ bộ",
     "u": "https://thongkequangtri.nso.gov.vn/nien-giam-thong-ke/4"
    },
-   "ghi": "Số sơ bộ; Niên giám không ghi giáo viên giáo dục thường xuyên. Năm học 2026 – 2027 ngành Giáo dục công bố 26 332 giáo viên nhưng chưa có số theo từng cấp học."
+   "ghi": "Số sơ bộ; Niên giám không ghi giáo viên giáo dục thường xuyên."
   },
   "chuanqg": {
    "ten": "Trường công lập đạt chuẩn quốc gia theo cấp học (năm 2025)",
@@ -505,8 +500,8 @@
    "ghi": "Số liệu cuối năm 2025, trước khi sắp xếp lại trường lớp. Tháng 9/2026, sau sắp xếp, tỉ lệ trường công lập đạt chuẩn quốc gia của tỉnh là 37,24% (Cổng thông tin điện tử tỉnh Quảng Trị); chưa có số theo từng cấp học."
   },
   "hsg12": {
-   "ten": "Kì thi chọn học sinh giỏi lớp 12 cấp tỉnh năm học 2026 – 2027",
-   "ky": "2026 – 2027",
+   "ten": "Kì thi chọn học sinh giỏi lớp 12 cấp tỉnh năm học 2025 – 2026",
+   "ky": "2025 – 2026",
    "cats": [
     "Giải Nhất",
     "Giải Nhì",
@@ -515,19 +510,19 @@
     "Không đạt giải"
    ],
    "v": [
-    84,
-    331,
-    599,
-    721,
-    1046
+    69,
+    341,
+    542,
+    679,
+    1131
    ],
-   "tong": 2781,
-   "ghi": "Số thí sinh không đạt giải = 2 781 − 1 735. Số giải Ba, Khuyến khích đếm từ danh sách kết quả 10 môn của Sở.",
+   "tong": 2762,
+   "ghi": "Số thí sinh không đạt giải = 2 762 − 1 631 (tính từ số liệu của báo cáo).",
    "src": {
-    "t": "Sở Giáo dục và Đào tạo tỉnh Quảng Trị, Thông báo 6828/SGDĐT-QLCL ngày 07/12/2026 và danh sách kết quả 10 môn: 2 781 thí sinh dự thi, 1 735 giải (84 Nhất, 331 Nhì, 599 Ba, 721 Khuyến khích)",
-    "u": "https://thuvienphapluat.vn/banan/tin-tuc/diem-thi-hoc-sinh-gioi-tinh-quang-tri-lop-12-nam-hoc-2026-2027-tra-cuu-o-dau-tra-cuu-diem-hoc-sinh-55223.html"
+    "t": "Thống kê tỉnh Quảng Trị (Cục Thống kê), Báo cáo Tình hình kinh tế – xã hội quý IV và năm 2025, mục Giáo dục, đào tạo: 2 762 thí sinh dự thi (trên 2 766 thí sinh đăng kí), 1 631 giải (69 Nhất, 341 Nhì, 542 Ba, 679 Khuyến khích)",
+    "u": "https://thongkequangtri.nso.gov.vn/storage/manager/report_ktxh/VhJ2Dc0-b348014c-2c9d-4b0e-9389-803eb780a206.pdf"
    },
-   "bc": "Sở Giáo dục và Đào tạo tỉnh Quảng Trị, kết quả công bố ngày 07/12/2026"
+   "bc": "Báo cáo Tình hình kinh tế – xã hội quý IV và năm 2025, Thống kê tỉnh Quảng Trị"
   },
   "hsgqg": {
    "ten": "Kì thi chọn học sinh giỏi quốc gia THPT năm học 2025 – 2026",
