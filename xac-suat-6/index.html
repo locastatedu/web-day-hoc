@@ -1592,6 +1592,9 @@ const { esc, mh } = SH;
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const LBY = Object.fromEntries(D.lessons.map((l) => [l.id, l]));
 const QTS = (id) => D.qt.sets.find((s) => s.id === id);
+const KY = (s, d) => (s && s.ky) || d || "2025 – 2026";
+const NHAN_SL = () => D.qt.nhan || "2025–2026";
+const BAN_SL = () => `Bản số liệu ngày ${D.qt.ngay || "28/12/2026"} · khi có mạng, web tự lấy bản mới nhất mỗi lần mở.`;
 const vn = (x, d = 0) => { if (!isFinite(x)) return "–"; const neg = x < 0; const s = Math.abs(x).toFixed(d).split("."); s[0] = s[0].replace(/\B(?=(\d{3})+(?!\d))/g, " "); return (neg ? "−" : "") + s.join(","); };
 const vnt = (x, d = 3) => vn(x, d).replace(/,?0+$/, "") || "0";
 const gcd = (a, b) => (b ? gcd(b, a % b) : Math.abs(a));
@@ -1661,7 +1664,7 @@ const filesCheck = (async () => {
   catch (e) { FILES_OK = false; }
   return FILES_OK;
 })();
-const STALE = "Bài giảng PowerPoint xuất từ chính bài giảng 45 phút trong ứng dụng (số liệu Quảng Trị 2025): chữ sửa được, mỗi trò chơi trải thành các slide câu hỏi – đáp án, bấm số câu, mảnh ghép, hộp quà để chuyển slide; ghi chú giáo viên ghi thời lượng và đáp án.";
+const STALE = "Bài giảng PowerPoint xuất từ chính bài giảng 45 phút trong ứng dụng (số liệu Quảng Trị 2025–2026): chữ sửa được, mỗi trò chơi trải thành các slide câu hỏi – đáp án, bấm số câu, mảnh ghép, hộp quà để chuyển slide; ghi chú giáo viên ghi thời lượng và đáp án.";
 /* xuất phiếu học tập, KHBD bản mới thành tệp .html độc lập (mở bằng trình duyệt hoặc Word, in / lưu PDF khổ A4) */
 function docHTML(kind, L) {
   const kcss = ([...document.querySelectorAll("style")].find((s) => s.textContent.includes("KaTeX_AMS")) || { textContent: "" }).textContent;
@@ -1671,7 +1674,7 @@ function docHTML(kind, L) {
   const title = `${isPh ? "Phiếu học tập" : "Kế hoạch bài dạy"} – Toán ${L.g} – ${L.so}. ${L.ten}`;
   const html = `<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>${esc(title)}</title><style>${kcss}</style><style>${isPh ? SH.PH_CSS : SH.KH_CSS}
 @page{size:A4;margin:14mm}body{margin:0;background:#fff}${isPh ? "" : ".khbd{max-width:190mm;margin:0 auto;padding:10mm 0}"}</style></head><body>${body}</body></html>`;
-  return { name: `${isPh ? "PhieuHocTap" : "KHBD"}_Toan${L.g}_${asciiName(L.so)}_SoLieu2025.html`, html: "﻿" + html };
+  return { name: `${isPh ? "PhieuHocTap" : "KHBD"}_Toan${L.g}_${asciiName(L.so)}_SoLieu${NHAN_SL().replace(/[^0-9]+/g, "_")}.html`, html: "﻿" + html };
 }
 async function exportDoc(kind, L, out) { const d = docHTML(kind, L); await saveBlob(d.name, new Blob([d.html], { type: "text/html;charset=utf-8" }), out); }
 async function getFile(f, out) {
@@ -4847,8 +4850,8 @@ const BANK = [
     return { q: de + " Tháng nào ít có khả năng mưa hơn?", ...mcFrom(R, pa < pb ? `Tháng ${A.m}` : `Tháng ${B.m}`, [pa < pb ? `Tháng ${B.m}` : `Tháng ${A.m}`, "Như nhau", "Không so sánh được"]), sol };
   } },
   { g: 6, l: "6-b43", lv: "VD", qt: "hsgqg", ty: ["tln", "tl", "mc"], f(R, ty) {
-    const [k, n, ten, ai] = pick(R, [[1631, 2762, "kì thi chọn học sinh giỏi lớp 12 cấp tỉnh", "thí sinh"], [114, 174, "kì thi chọn học sinh giỏi quốc gia THPT", "học sinh"]]), p = k / n;
-    const de = `Năm học 2025 – 2026, ${ten} có ${vn(n)} ${ai} của tỉnh Quảng Trị dự thi, trong đó ${vn(k)} ${ai} đạt giải (Thống kê tỉnh Quảng Trị).`;
+    const H12 = QTS("hsg12"), HQG = QTS("hsgqg"), [k, n, ten, ai, ky] = pick(R, [[H12.tong - H12.v[4], H12.tong, "kì thi chọn học sinh giỏi lớp 12 cấp tỉnh", "thí sinh", KY(H12)], [HQG.v[0], HQG.tong, "kì thi chọn học sinh giỏi quốc gia THPT", "học sinh", KY(HQG)]]), p = k / n;
+    const de = `Năm học ${ky}, ${ten} có ${vn(n)} ${ai} của tỉnh Quảng Trị dự thi, trong đó ${vn(k)} ${ai} đạt giải (Thống kê tỉnh Quảng Trị).`;
     const sol = `Xác suất thực nghiệm của sự kiện “${ai} đạt giải” là ${fr(vn(k), vn(n), false)} ≈ ${vn(p, 2)}; của sự kiện “${ai} không đạt giải” là ${fr(vn(n - k), vn(n), false)} ≈ ${vn(1 - p, 2)}.`;
     if (ty === "tl") return { q: de + ` a) Viết phân số chỉ xác suất thực nghiệm của sự kiện “một ${ai} dự thi đạt giải”. b) Tính xác suất thực nghiệm của sự kiện “một ${ai} dự thi không đạt giải” (làm tròn đến hàng phần trăm).`, sol };
     if (ty === "tln") return { q: de + ` Tính xác suất thực nghiệm của sự kiện “một ${ai} dự thi không đạt giải” (làm tròn đến hàng phần trăm).`, a: vn(1 - p, 2), sol };
@@ -5043,11 +5046,11 @@ const LOC_QT = () => LOC_QT_C || (LOC_QT_C = (() => {
     xa: x.cats.filter((c) => /^Xã /.test(c)).map((c) => c.replace(/^Xã /, "")),
     dd: ["Thành Cổ Quảng Trị", "Địa đạo Vịnh Mốc", "Cầu Hiền Lương"],
     sets: [
-      { id: "hocsinh", ten: hs.ten, don: "học sinh", ai1: "học sinh phổ thông", cats: hs.cats.slice(), v: hs.v.slice(), tong: hs.tong, ev: ["học tiểu học", "học THCS", "học THPT"], ctx: `Năm học 2025 – 2026, tỉnh Quảng Trị có ${vn(hs.v[0])} học sinh tiểu học, ${vn(hs.v[1])} học sinh THCS và ${vn(hs.v[2])} học sinh THPT`, nguon: "Thống kê tỉnh Quảng Trị", src: hs.src },
-      { id: "giaovien", ten: gv.ten, don: "giáo viên", ai1: "giáo viên", cats: gv.cats.slice(), v: gv.v.slice(), tong: gv.tong, ev: gv.cats.map((c) => "dạy " + (c === "Mầm non" || c === "Tiểu học" ? c.toLowerCase() : c)), ctx: `Năm học 2025 – 2026, tỉnh Quảng Trị có ${vn(gv.tong)} giáo viên: mầm non ${vn(gv.v[0])}, tiểu học ${vn(gv.v[1])}, THCS ${vn(gv.v[2])}, THPT ${vn(gv.v[3])}, GDTX ${vn(gv.v[4])}`, nguon: "Thống kê tỉnh Quảng Trị", src: gv.src },
-      { id: "hsgqg", kq: true, ul: true, ten: q.ten, don: "học sinh", ai1: "học sinh dự thi", cats: ["Đạt giải", "Không đạt giải"], v: q.v.slice(0, 2), tong: q.tong, ev: ["đạt giải", "không đạt giải"], ctx: `Năm học 2025 – 2026, tỉnh Quảng Trị có ${vn(q.tong)} học sinh dự thi chọn học sinh giỏi quốc gia THPT, trong đó ${vn(q.v[0])} học sinh đạt giải`, nguon: "Thống kê tỉnh Quảng Trị", ghi: q.ghi, src: q.src },
-      { id: "hsg12", kq: true, ul: true, ten: h12.ten, don: "thí sinh", ai1: "thí sinh dự thi", cats: ["Đạt giải", "Không đạt giải"], v: [sum(h12.v.slice(0, 4)), h12.v[4]], tong: h12.tong, ev: ["đạt giải", "không đạt giải"], ctx: `Kì thi chọn học sinh giỏi lớp 12 cấp tỉnh năm học 2025 – 2026 của tỉnh Quảng Trị có ${vn(h12.tong)} thí sinh dự thi, trong đó ${vn(sum(h12.v.slice(0, 4)))} thí sinh đạt giải`, nguon: "Thống kê tỉnh Quảng Trị", ghi: h12.ghi, src: h12.src },
-      { id: "dulich", ul: true, ten: dl.ten, don: "nghìn lượt", ai1: "lượt khách lưu trú", cats: dl.cats.slice(), v: dl.v.slice(), tong: dl.tong, ev: ["là khách quốc tế ngủ qua đêm", "không phải khách quốc tế ngủ qua đêm"], ctx: "Năm 2025, các cơ sở lưu trú của tỉnh Quảng Trị ước phục vụ 3 880 nghìn lượt khách, trong đó 135,9 nghìn lượt khách quốc tế ngủ qua đêm", nguon: "Thống kê tỉnh Quảng Trị", ghi: dl.ghi, src: dl.src },
+      { id: "hocsinh", ten: hs.ten, don: "học sinh", ai1: "học sinh phổ thông", cats: hs.cats.slice(), v: hs.v.slice(), tong: hs.tong, ev: ["học tiểu học", "học THCS", "học THPT"], ctx: `Năm học ${KY(hs)}, tỉnh Quảng Trị có ${vn(hs.v[0])} học sinh tiểu học, ${vn(hs.v[1])} học sinh THCS và ${vn(hs.v[2])} học sinh THPT`, nguon: "Thống kê tỉnh Quảng Trị", src: hs.src },
+      { id: "giaovien", ten: gv.ten, don: "giáo viên", ai1: "giáo viên", cats: gv.cats.slice(), v: gv.v.slice(), tong: gv.tong, ev: gv.cats.map((c) => "dạy " + (c === "Mầm non" || c === "Tiểu học" ? c.toLowerCase() : c)), ctx: `Năm học ${KY(gv)}, tỉnh Quảng Trị có ${vn(gv.tong)} giáo viên: mầm non ${vn(gv.v[0])}, tiểu học ${vn(gv.v[1])}, THCS ${vn(gv.v[2])}, THPT ${vn(gv.v[3])}, GDTX ${vn(gv.v[4])}`, nguon: "Thống kê tỉnh Quảng Trị", src: gv.src },
+      { id: "hsgqg", kq: true, ul: true, ten: q.ten, don: "học sinh", ai1: "học sinh dự thi", cats: ["Đạt giải", "Không đạt giải"], v: q.v.slice(0, 2), tong: q.tong, ev: ["đạt giải", "không đạt giải"], ctx: `Năm học ${KY(q)}, tỉnh Quảng Trị có ${vn(q.tong)} học sinh dự thi chọn học sinh giỏi quốc gia THPT, trong đó ${vn(q.v[0])} học sinh đạt giải`, nguon: "Thống kê tỉnh Quảng Trị", ghi: q.ghi, src: q.src },
+      { id: "hsg12", kq: true, ul: true, ten: h12.ten, don: "thí sinh", ai1: "thí sinh dự thi", cats: ["Đạt giải", "Không đạt giải"], v: [sum(h12.v.slice(0, 4)), h12.v[4]], tong: h12.tong, ev: ["đạt giải", "không đạt giải"], ctx: `Kì thi chọn học sinh giỏi lớp 12 cấp tỉnh năm học ${KY(h12)} của tỉnh Quảng Trị có ${vn(h12.tong)} thí sinh dự thi, trong đó ${vn(sum(h12.v.slice(0, 4)))} thí sinh đạt giải`, nguon: "Thống kê tỉnh Quảng Trị", ghi: h12.ghi, src: h12.src },
+      { id: "dulich", ul: true, ten: dl.ten, don: "nghìn lượt", ai1: "lượt khách lưu trú", cats: dl.cats.slice(), v: dl.v.slice(), tong: dl.tong, ev: ["là khách quốc tế ngủ qua đêm", "không phải khách quốc tế ngủ qua đêm"], ctx: `Năm ${KY(dl, "2025")}, các cơ sở lưu trú của tỉnh Quảng Trị ước phục vụ ${nv(dl.tong)} nghìn lượt khách, trong đó ${nv(dl.v[0])} nghìn lượt khách quốc tế ngủ qua đêm`, nguon: "Thống kê tỉnh Quảng Trị", ghi: dl.ghi, src: dl.src },
     ],
   };
 })());
@@ -5314,7 +5317,7 @@ PAGES.home = (main) => {
   const K = D.qt.kpi || [];
   main.innerHTML = `<div class="wk-home">
     <header class="wk-head">
-      <div class="wk-title"><h1>Xác suất Toán ${GRADE} · Địa phương</h1><span class="wk-tag">GDPT 2018 · Số liệu 2025–2026</span></div>
+      <div class="wk-title"><h1>Xác suất Toán ${GRADE} · Địa phương</h1><span class="wk-tag">GDPT 2018 · Số liệu ${esc(NHAN_SL())}</span></div>
       <ul class="wk-pills" aria-label="Số liệu nhanh">${[[lessonsOf(GRADE).length, "bài học"], [lessonsOf(GRADE).reduce((a, L) => a + L.tiet, 0), "tiết"], [lessonsOf(GRADE).reduce((a, L) => a + deckOf(L).all.filter((x) => GAMES[x.t]).length, 0), "trò chơi"], [D.qt.sets.filter((s) => (s.lop || []).includes(GRADE)).length, "bộ số liệu"]].map(([a, b]) => `<li><b>${a}</b> ${b}</li>`).join("")}</ul>
     </header>
     <section class="wk-quick" aria-label="Lối tắt thao tác">
@@ -5434,11 +5437,11 @@ function metaBox(L) {
   const codes = (arr, cls) => `<ul class="codes">${arr.map(([c, d]) => `<li><span class="chip ${cls}">${esc(c)}</span><span>${mh(d)}</span></li>`).join("")}</ul>`;
   return `<aside class="meta" aria-label="Hồ sơ bài học"><details open id="metaD"><summary>Hồ sơ bài học · Toán ${L.g}</summary><div class="mb">
     <div class="facts"><div><b>${L.tiet} tiết</b>thời lượng</div><div><b>${deckOf(L).all.length}</b>slide · ${deckOf(L).all.filter((x) => GAMES[x.t]).length} trò chơi</div><div><b>${it ? it.q.length : 0}</b>câu SGK có xác suất</div><div><b>tr. ${esc(L.tr)}</b>${esc(L.book.replace(/^SGK /, ""))}</div></div>
-    <p class="mk" style="margin:2px 0 0">Bản mới – số liệu Quảng Trị 2025</p>
+    <p class="mk" style="margin:2px 0 0">Bản mới – số liệu Quảng Trị ${esc(NHAN_SL())}</p>
     <div class="dlset">${window.claude ? "" : `<button type="button" class="btn teal" data-pr="phieu">🖶 In / Lưu PDF phiếu học tập</button><button type="button" class="btn" data-pr="khbd">🖶 In / Lưu PDF kế hoạch bài dạy</button>`}<button type="button" class="btn" data-ex="phieu">⬇ Tải phiếu học tập (.html)</button><button type="button" class="btn" data-ex="khbd">⬇ Tải kế hoạch bài dạy (.html)</button></div>
     <div class="dlset"><button type="button" class="btn zipbtn" data-zip>⬇ Tải trọn bộ bài học (.ZIP)<small>&nbsp;${FILES_OK === true && !FILE_LOCAL ? "PowerPoint + phiếu + KHBD" : "phiếu + KHBD"}</small></button>${dlButtons(L.id, ["pptx"])}</div>
     <div data-out></div>
-    <p class="src" style="margin:0">Bản in, tệp .html lấy đúng nội dung đang xem (số liệu Quảng Trị 2025); mở bằng trình duyệt hoặc Word, khi in chọn “Lưu dưới dạng PDF”.${FILES_OK === true ? " " + esc(STALE) : " Bài giảng PowerPoint có trong thư mục hoc-lieu đi kèm gói ứng dụng."}</p>
+    <p class="src" style="margin:0">Bản in, tệp .html lấy đúng nội dung đang xem (số liệu Quảng Trị ${esc(NHAN_SL())}); mở bằng trình duyệt hoặc Word, khi in chọn “Lưu dưới dạng PDF”.${FILES_OK === true ? " " + esc(STALE) : " Bài giảng PowerPoint có trong thư mục hoc-lieu đi kèm gói ứng dụng."}</p>
     <div><p class="mk"><span class="chip yc">YCCĐ</span>Yêu cầu cần đạt · CT môn Toán 2018</p><ul>${L.yc.map((t) => `<li>${mh(t)}</li>`).join("")}</ul></div>
     <div><p class="mk"><span class="chip nls">NLS</span>Năng lực số · TT 02/2025, CV 3456</p>${codes(L.nls, "nls")}</div>
     <div><p class="mk"><span class="chip ai">AI</span>Năng lực AI · QĐ 2422, CV 5588</p>${codes(L.ai, "ai")}</div>
@@ -5469,14 +5472,14 @@ function ovPanel(L) {
   const it = treeItem(L), dk = deckOf(L);
   const codes = (arr, ai) => `<ul class="codes">${arr.map(([c, d]) => `<li><span class="chip${ai ? " ai" : ""}">${ai ? "AI " : ""}${esc(c)}</span><span>${mh(d)}</span></li>`).join("")}</ul>`;
   return `<section class="ovp" id="ovp" hidden aria-label="Tổng quan bài học">
-    <p class="lsub">Chương trình GDPT 2018 – SGK Kết nối tri thức với cuộc sống · ${esc(L.book)} · ${esc(L.ch)} · Dữ liệu tỉnh Quảng Trị 2025</p>
+    <p class="lsub">Chương trình GDPT 2018 – SGK Kết nối tri thức với cuộc sống · ${esc(L.book)} · ${esc(L.ch)} · Dữ liệu tỉnh Quảng Trị ${esc(NHAN_SL())}</p>
     <div class="kchips"><div><i aria-hidden="true"></i>Thời lượng: <b>${L.tiet} tiết</b></div><div><i aria-hidden="true"></i>SGK: <b>tr. ${esc(L.tr)}</b></div><div><i aria-hidden="true"></i>Câu SGK có xác suất: <b>${it ? it.q.length : 0}</b></div><div><i aria-hidden="true"></i>Slide: <b>${dk.all.length}</b> · trò chơi: <b>${dk.all.filter((x) => GAMES[x.t]).length}</b></div></div>
     <div class="ov-grid">
       <div class="ov-c"><h3>Yêu cầu cần đạt – Chương trình môn Toán 2018</h3><ul>${L.yc.map((t) => `<li>${mh(t)}</li>`).join("")}</ul></div>
       <div class="ov-c"><h3>Mã năng lực số · TT 02/2025, CV 3456</h3>${codes(L.nls)}<h3 style="margin-top:12px">Năng lực AI · QĐ 2422, CV 5588</h3>${codes(L.ai, true)}</div>
       <div class="ov-c dl3 meta-dl"><h3>Tải về, in ấn</h3>
         <div class="dlset">${window.claude ? "" : `<button type="button" class="btn pri" data-pr="phieu">${svgI("print")} In / Lưu PDF phiếu học tập</button><button type="button" class="btn" data-pr="khbd">${svgI("print")} In / Lưu PDF kế hoạch bài dạy</button>`}<button type="button" class="btn" data-ex="phieu">${svgI("dl")} Tải phiếu học tập (.html)</button><button type="button" class="btn" data-ex="khbd">${svgI("dl")} Tải kế hoạch bài dạy (.html)</button><button type="button" class="btn teal" data-zip>${svgI("dl")} Tải trọn bộ bài học (.ZIP)</button>${dlButtons(L.id, ["pptx"])}</div>
-        <div data-out></div><p class="src" style="margin:0;font-size:12.5px">Bản in, tệp .html lấy đúng nội dung đang xem (số liệu Quảng Trị 2025).${FILES_OK === true ? " " + esc(STALE) : ""}</p></div>
+        <div data-out></div><p class="src" style="margin:0;font-size:12.5px">Bản in, tệp .html lấy đúng nội dung đang xem (số liệu Quảng Trị ${esc(NHAN_SL())}).${FILES_OK === true ? " " + esc(STALE) : ""}</p></div>
     </div></section>`;
 }
 PAGES.bai = (main, id) => {
@@ -5598,7 +5601,7 @@ function phieuA4(L) {
   const tbl = (s) => { const I = s.id === "xa78" ? s.cats.map((_, j) => j).sort((a, b) => s.v[b] - s.v[a]).slice(0, 8) : s.cats.map((_, j) => j).slice(0, 12); return `<table class="ph2-t"><thead><tr><th>${s.days ? "Tháng" : "Danh mục"}</th><th>${s.days ? "Số ngày mưa" : s.n ? "Đạt" : `Giá trị (${esc(s.don)})`}</th>${s.days ? "<th>Số ngày của tháng</th>" : s.n ? "<th>Tổng số</th>" : ""}</tr></thead><tbody>${I.map((j) => `<tr><td>${esc(s.cats[j])}</td><td>${vn(s.v[j], s.v[j] % 1 ? 1 : 0)}</td>${s.days ? `<td>${vn(s.days[j])}</td>` : s.n ? `<td>${vn(s.n[j])}</td>` : ""}</tr>`).join("")}</tbody></table><p class="ph2-src">Nguồn: ${esc(s.src.t)}</p>`; };
   return `<div class="ph2"><div class="ph2-top"><span>Toán ${L.g} · ${esc(L.so)}. ${esc(L.ten)}</span><span>${esc(L.book)} · tr. ${esc(L.tr)}</span></div>
     <table class="ph2-id"><tr><td>Trường: ……………………………………</td><td>Lớp: ………… Nhóm: …………</td></tr><tr><td colspan="2">Họ và tên: ……………………………………………………………………</td></tr></table>
-    <h2>PHIẾU HỌC TẬP: ${esc(L.ten.toUpperCase())}</h2><p class="ph2-sub">Chủ đề: Lớp ${L.g} – ${esc(L.ten)} · Dữ liệu tỉnh Quảng Trị 2025</p>
+    <h2>PHIẾU HỌC TẬP: ${esc(L.ten.toUpperCase())}</h2><p class="ph2-sub">Chủ đề: Lớp ${L.g} – ${esc(L.ten)} · Dữ liệu tỉnh Quảng Trị ${esc(NHAN_SL())}</p>
     <h3>Phần 1: Lý thuyết cơ bản</h3><ul>${L.kt.map((t) => `<li>${mh(t)}</li>`).join("")}</ul>
     <h3>Phần 2: Bài tập thực hành</h3>${ill ? `<div class="ph2-ill">${ill}</div>` : ""}
     ${L.phieu.map((p) => `<h4>${esc(p.ten)}</h4>${p.cau.map((c, i) => `<div class="ph-q"><p><b>Câu ${i + 1}.</b> ${mh(c)}</p>${ln(c)}</div>`).join("")}`).join("")}${rec}
@@ -5642,6 +5645,7 @@ const TABR = {
   phieu(b, L) {
     b.innerHTML = `<div class="sheet-bar"><div class="row">${dlButtons(L.id, ["phieu"])}<button type="button" class="btn" data-exph>${svgI("dl")} Tải phiếu (.html)</button><button type="button" class="btn" data-copy>${svgI("copy")} Sao chép nội dung</button></div><span class="src">Khổ A4, đen trắng, ${L.phieu.length} phiếu. Bản Word sửa được nằm ở Phụ lục 1 của kế hoạch bài dạy.</span></div><div data-out class="noprint"></div>
       <div class="desk"><article class="sheet print-area" aria-label="Phiếu học tập khổ A4">${phieuA4(L)}</article></div>
+      <div class="noprint" data-atask-lesson style="max-width:900px;margin:14px auto 0">${authenticTaskHTML(`${L.so} – ${L.ten}`, `atask-${L.id}`, L.id)}</div>
       ${window.claude ? "" : `<button type="button" class="btn pri fab-print" data-print>${svgI("print")} In / Lưu PDF phiếu A4</button>`}`;
     bindDl(b, $("[data-out]", b));
     $("[data-exph]", b).onclick = () => exportDoc("phieu", L, $("[data-out]", b));
@@ -6364,19 +6368,56 @@ const bindPisaBar = (root) => {
   btns.forEach((b) => (b.onclick = () => { const id = +b.dataset.pstep; showAll = false; active = active === id ? 0 : id; sync(); }));
   allBtn.onclick = () => { showAll = !showAll; if (showAll) active = 0; sync(); };
 };
-const authenticTaskHTML = (ctxLabel, inpId) => `<details class="atask" aria-label="Khung thiết kế nhiệm vụ thực tế dành cho giáo viên">
+const ATASK_MAP_6 = {
+  "6-b42": {
+    bc: "Bối cảnh: Cá nhân / Xã hội",
+    c1: "Dùng trò chơi tung đồng xu, gieo xúc xắc, quay vòng quay hoặc rút thăm 8 phường địa phương để học sinh thấy rõ tình huống không đoán trước được.",
+    c2: "Trọng tâm Bài 42 — liệt kê đầy đủ <b>kết quả có thể</b> và nhận biết một <b>sự kiện</b> có xảy ra hay không (chưa tính xác suất thực nghiệm).",
+    c3: "Học sinh tự chọn phép thử (xúc xắc, đồng xu, thẻ phường/xã) và tự đặt ra một sự kiện muốn kiểm chứng.",
+    c4: "“Vì sao trước khi thực hiện phép thử, ta liệt kê được các kết quả có thể nhưng chưa biết chắc kết quả nào sẽ xảy ra?”",
+    c5: "Danh sách các kết quả có thể kèm kết luận sự kiện xảy ra hay không xảy ra trên phiếu học tập A4."
+  },
+  "6-b43": {
+    bc: "Bối cảnh: Xã hội / Khoa học",
+    c1: "Khai thác số ngày mưa trung bình (QCVN 02:2022/BXD) và số liệu học sinh đạt giải tại địa phương để ước lượng khả năng xảy ra sự kiện thực tế.",
+    c2: "Trọng tâm Bài 43 — tính <b>xác suất thực nghiệm</b> = số lần sự kiện xảy ra : tổng số lần thực hiện (<span class=\"pisa-nw\"><i>k</i>/<i>n</i></span>), luôn từ 0 đến 1.",
+    c3: "Học sinh tự chọn số lần thử <span class=\"pisa-nw\"><i>n</i></span> (20, 50, 100, 1 000…), chọn sự kiện theo dõi hoặc chọn tháng/trạm khí tượng đối chiếu.",
+    c4: "“Vì sao khi tăng số lần thử <i>n</i>, kết quả của hai nhóm cùng làm thí nghiệm thường gần nhau hơn?”",
+    c5: "Bảng thống kê <i>n</i>, <i>k</i>, biểu đồ mô phỏng <span class=\"pisa-nw\"><i>k</i>/<i>n</i></span> và câu diễn giải đời sống (xuất phiếu A4 sẵn có)."
+  },
+  "6-on": {
+    bc: "Bối cảnh: Cá nhân / Xã hội / Khoa học",
+    c1: "Kết nối trò chơi E – O, bài toán lấy bóng/chọn bút với dữ liệu mưa địa phương để so sánh khả năng xảy ra giữa hai lựa chọn.",
+    c2: "Trọng tâm Ôn tập chương IX — phối hợp liệt kê kết quả có thể, kiểm tra sự kiện và dùng <b>xác suất thực nghiệm</b> <span class=\"pisa-nw\"><i>k</i>/<i>n</i></span> để dự đoán.",
+    c3: "Học sinh tự chọn luật chơi hoặc dữ liệu so sánh và quyết định phương án có khả năng thắng hoặc thuận lợi hơn.",
+    c4: "“Dựa vào bảng số liệu thực nghiệm nào em khẳng định dự đoán của nhóm mình hợp lý hơn?”",
+    c5: "Báo cáo ngắn của nhóm gồm bảng đếm, tỉ số <span class=\"pisa-nw\"><i>k</i>/<i>n</i></span>, biểu đồ đối chiếu và lời giải thích quyết định (kèm phiếu A4)."
+  },
+  "_def": {
+    bc: "Bối cảnh: Cá nhân / Xã hội / Khoa học",
+    c1: "Vì sao số liệu địa phương này đáng tìm hiểu đối với học sinh?",
+    c2: "Trọng tâm Toán 6 — liệt kê kết quả có thể, nhận biết sự kiện chắc chắn, không thể, có thể và tính <b>xác suất thực nghiệm</b> <span class=\"pisa-nw\"><i>k</i>/<i>n</i></span>.",
+    c3: "Học sinh tự chọn số lần thử <span class=\"pisa-nw\"><i>n</i></span>, chọn sự kiện cần kiểm chứng hoặc chọn địa phương đối chiếu.",
+    c4: "“Vì sao không nên kết luận vội chỉ từ ít lần thử?”",
+    c5: "Biểu đồ mô phỏng trên trục tuyến tính kèm câu diễn giải đời sống (có thể xuất phiếu A4 sẵn có khi cần)."
+  }
+};
+const authenticTaskHTML = (ctxLabel, inpId, lessonId) => {
+  const T = ATASK_MAP_6[lessonId] || ATASK_MAP_6._def;
+  return `<details class="atask" aria-label="Khung thiết kế nhiệm vụ thực tế dành cho giáo viên">
   <summary><span class="at-badge">PISA · Giáo viên</span><span>Khung thiết kế nhiệm vụ thực tế (5 tiêu chí Authentic Task)</span><span class="at-caret" aria-hidden="true"></span></summary>
   <div class="atask-body">
-    <div class="atask-meta"><span class="at-badge">Sự không chắc chắn &amp; Dữ liệu</span><span class="at-ctx">Bối cảnh: Cá nhân / Xã hội / Khoa học${ctxLabel ? ` · ${esc(ctxLabel)}` : ""}</span></div>
+    <div class="atask-meta"><span class="at-badge">Sự không chắc chắn &amp; Dữ liệu</span><span class="at-ctx">${T.bc}${ctxLabel ? ` · ${esc(ctxLabel)}` : ""}</span></div>
     <div class="atask-grid">
-      <div class="atask-cell"><h4>1. Bối cảnh</h4><p>Vì sao số liệu địa phương này đáng tìm hiểu đối với học sinh?</p></div>
-      <div class="atask-cell"><h4>2. Toán học</h4><p>Trọng tâm Toán 6 — sự kiện chắc chắn, không thể, có thể và <b>xác suất thực nghiệm</b> <span class="pisa-nw"><i>k</i>/<i>n</i></span>.</p></div>
-      <div class="atask-cell"><h4>3. Quyết định</h4><p>Học sinh tự chọn số lần thử <span class="pisa-nw"><i>n</i></span>, chọn sự kiện cần kiểm chứng hoặc chọn địa phương đối chiếu.</p></div>
-      <div class="atask-cell"><h4>4. Lập luận</h4><p>Gợi ý học sinh trả lời ngắn: <i>“Vì sao không nên kết luận vội chỉ từ ít lần thử?”</i></p><textarea class="atask-inp" id="${inpId}" rows="2" placeholder="Ghi nhanh ý kiến thảo luận tại đây…"></textarea><span class="atask-priv">Chỉ hiển thị tạm thời trên màn hình — không lưu dữ liệu cá nhân lên máy chủ.</span></div>
-      <div class="atask-cell full"><h4>5. Bằng chứng</h4><p>Biểu đồ mô phỏng trên trục tuyến tính kèm câu diễn giải đời sống (có thể xuất phiếu A4 sẵn có khi cần).</p></div>
+      <div class="atask-cell"><h4>1. Bối cảnh</h4><p>${T.c1}</p></div>
+      <div class="atask-cell"><h4>2. Toán học</h4><p>${T.c2}</p></div>
+      <div class="atask-cell"><h4>3. Quyết định</h4><p>${T.c3}</p></div>
+      <div class="atask-cell"><h4>4. Lập luận</h4><p>Gợi ý học sinh trả lời ngắn: <i>${T.c4}</i></p><textarea class="atask-inp" id="${inpId}" rows="2" placeholder="Ghi nhanh ý kiến thảo luận tại đây…"></textarea><span class="atask-priv">Chỉ hiển thị tạm thời trên màn hình — không lưu dữ liệu cá nhân lên máy chủ.</span></div>
+      <div class="atask-cell full"><h4>5. Bằng chứng</h4><p>${T.c5}</p></div>
     </div>
   </div>
 </details>`;
+};
 /* ---------- lớp học mô phỏng ---------- */
 PAGES.mophong = (main) => {
   const pre3 = store.get("lab3d", null);
@@ -6496,16 +6537,16 @@ PAGES.solieu = (main) => {
   const F = { nhom: "", q: "", ...store.get("qtf", {}), lop: 0 };
   const sets = D.qt.sets.filter((s) => (s.lop || []).includes(GRADE));
   main.innerHTML = `<nav class="crumbs"><a href="#home">Tổng quan</a><span>›</span><span>Quảng Trị trong số liệu</span></nav>
-    <div class="qthead"><div><span class="eyebrow">Tỉnh Quảng Trị (mới) · cập nhật theo Niên giám Thống kê 2025</span><h1>Quảng Trị trong số liệu</h1><p class="lead">${sets.length} bộ số liệu chính thống mới nhất dùng cho bài tập xác suất lớp 6. Mỗi bộ ghi rõ văn bản, biểu, trang và có đường dẫn đến tài liệu gốc.</p></div></div>
+    <div class="qthead"><div><span class="eyebrow">Tỉnh Quảng Trị (mới) · cập nhật theo Niên giám Thống kê ${KY(QTS("xa78"), "2025")}</span><h1>Quảng Trị trong số liệu</h1><p class="lead">${sets.length} bộ số liệu chính thống mới nhất dùng cho bài tập xác suất lớp 6. Mỗi bộ ghi rõ văn bản, biểu, trang và có đường dẫn đến tài liệu gốc.</p><p class="src" style="font-style:normal" data-bansl>${esc(BAN_SL())}</p></div></div>
     <div class="kpis light">${(D.qt.kpi || []).map((k) => `<div><b>${esc(k.v)}</b><span>${esc(k.t)}</span><small>${esc((D.srcs[k.s] || {}).ngan || "")}</small></div>`).join("")}</div>
     <div class="grid2" style="margin:14px 0 6px"><div class="note"><b>Địa giới mới.</b> ${esc(D.qt.note)}</div><div class="note warm"><b>Vì sao có hai con số dân số?</b> ${esc(D.qt.danso2)}</div></div>
-    <section class="box" id="xa-lab" data-zoom="Thí nghiệm bốc thăm 78 xã, phường, đặc khu"><h2 style="margin-top:0">Thí nghiệm: bốc thăm một trong 78 xã, phường, đặc khu</h2><p class="src" style="font-style:normal">Dùng số liệu thật của Niên giám Thống kê tỉnh Quảng Trị 2025. So sánh hai cách chọn: bốc thăm đơn vị (đồng khả năng) và chọn ngẫu nhiên một người dân (đơn vị đông dân dễ được chọn hơn).</p><div data-xalab></div></section>
+    <section class="box" id="xa-lab" data-zoom="Thí nghiệm bốc thăm 78 xã, phường, đặc khu"><h2 style="margin-top:0">Thí nghiệm: bốc thăm một trong 78 xã, phường, đặc khu</h2><p class="src" style="font-style:normal">Dùng số liệu thật của ${esc(D.srcs.ng25.ngan)}. So sánh hai cách chọn: bốc thăm đơn vị (đồng khả năng) và chọn ngẫu nhiên một người dân (đơn vị đông dân dễ được chọn hơn).</p><div data-xalab></div></section>
     <div class="sechead"><h2>Các bộ số liệu</h2><p class="lead">Danh sách gọn: chọn một bộ để xem biểu đồ hoặc bảng số, bài học dùng đến và nguồn. Phím ↑ ↓ để chuyển nhanh.</p></div>
     <div class="qtl-bar"><input type="search" data-qs placeholder="Tìm: Đông Hà, mưa, học sinh, phường…" aria-label="Tìm bộ số liệu" value="${esc(F.q || "")}" autocomplete="off"><span class="qtl-cnt" data-cnt aria-live="polite"></span></div>
     <div class="filt" role="group" aria-label="Lọc bộ số liệu"><span>Chủ đề</span>${[["", "Tất cả"], ...Object.entries(QT_NHOM)].map(([v, t]) => `<button type="button" data-nhom="${v}" aria-pressed="${F.nhom === v}">${t}</button>`).join("")}</div>
     <div class="qtl"><nav class="qtl-list" data-sets aria-label="Danh sách bộ số liệu"></nav><div class="qtl-pane" id="qtl-pane" data-pane></div></div>
-    <section class="box" id="xa-bang" style="margin-top:16px" data-zoom="Bảng 78 đơn vị hành chính cấp xã"><h2 style="margin-top:0">Bảng 78 đơn vị hành chính cấp xã năm 2025</h2>${srcLine(QTS("xa78"))}<div data-xatb></div></section>
-    <section class="box" style="margin-top:16px"><h2 style="margin-top:0">Nguồn số liệu</h2><ul class="srclist">${Object.values(D.srcs).map((x) => `<li><b>${esc(x.ngan)}</b> – ${esc(x.t)}. <a href="${esc(x.u)}" target="_blank" rel="noopener">Mở tài liệu gốc</a></li>`).join("")}</ul><p class="src" style="font-style:normal">Số liệu năm 2025 trong Niên giám là số sơ bộ; số liệu khí hậu QCVN 02:2022/BXD là trung bình nhiều năm. Một số đại lượng (ghi rõ ở từng bộ) được tính bằng phép trừ từ số liệu công bố.</p></section>`;
+    <section class="box" id="xa-bang" style="margin-top:16px" data-zoom="Bảng 78 đơn vị hành chính cấp xã"><h2 style="margin-top:0">Bảng 78 đơn vị hành chính cấp xã năm ${KY(QTS("xa78"), "2025")}</h2>${srcLine(QTS("xa78"))}<div data-xatb></div></section>
+    <section class="box" style="margin-top:16px"><h2 style="margin-top:0">Nguồn số liệu</h2><ul class="srclist">${Object.values(D.srcs).map((x) => `<li><b>${esc(x.ngan)}</b> – ${esc(x.t)}. <a href="${esc(x.u)}" target="_blank" rel="noopener">Mở tài liệu gốc</a></li>`).join("")}</ul><p class="src" style="font-style:normal">${esc(D.qt.soBo || "Số liệu năm 2025 trong Niên giám là số sơ bộ")}; số liệu khí hậu QCVN 02:2022/BXD là trung bình nhiều năm. Một số đại lượng (ghi rõ ở từng bộ) được tính bằng phép trừ từ số liệu công bố.</p></section>`;
   /* ---- danh sách gọn: chọn một bộ ở cột trái, xem chi tiết ở cột phải (màn hình hẹp: mở ngay dưới dòng) ---- */
   const NIC = { hc: "▦", dc: "◍", gd: "✎", kh: "☂", kt: "✈" };
   const short = (s) => { const t = s.src.t, p = (t.match(/tr\. ?\d+(?: ?– ?\d+)?/) || [""])[0]; let a = t.split(/[,(]| ngày | – /)[0].trim().replace("Niên giám Thống kê tỉnh Quảng Trị", "Niên giám TK").replace("Thống kê tỉnh Quảng Trị", "Thống kê QT").replace(/^Nghị quyết /, "NQ ").replace(/^Quyết định /, "QĐ ").replace(/^Báo cáo /, "BC "); if (a.length > 40) a = a.slice(0, 38) + "…"; return a + (p ? " · " + p : ""); };
@@ -6567,7 +6608,7 @@ PAGES.taive = (main) => {
   const card = (L) => `<article class="tv-card"><div><span class="gtag" style="--gc:${GC[L.g]};--gcs:${GCS[L.g]}">Toán ${L.g} · ${esc(L.so)}</span></div><b>${esc(L.ten)}</b><small>tr. ${esc(L.tr)} · ${L.tiet} tiết${D.decks[L.id] ? ` · ${D.decks[L.id].slides} slide` : ""}</small>
     <div class="row"><a class="btn" href="#bai-${L.id}">Mở bài</a><a class="btn pri" href="#bai-${L.id}" data-goph="${L.id}">${svgI("print")} In phiếu / KHBD</a></div>
     ${ok ? `<details class="tv-more"><summary>Tải tệp soạn sẵn</summary><div class="row" style="margin-top:8px">${dlButtons(L.id, ["pptx"])}<button type="button" class="btn sm" data-zipl="${L.id}">⬇ .ZIP</button></div></details>` : ""}</article>`;
-  main.innerHTML = `<div class="phead"><div>${ok ? `<span class="eyebrow">Tải về, in ấn</span>` : ""}<h1>${ok ? "Bài giảng PowerPoint và Kế hoạch bài dạy" : "Tải về, in ấn"}</h1><p>${ok ? esc(STALE) + " Gói .ZIP của từng bài gồm bài giảng, phiếu học tập và kế hoạch bài dạy (.html, mở bằng trình duyệt hoặc Word)." : "Bản ứng dụng này không kèm thư mục tệp soạn sẵn (hoc-lieu/). Mỗi bài vẫn in được phiếu học tập và kế hoạch bài dạy đã cập nhật số liệu Quảng Trị 2025: mở bài → nút “In / Lưu PDF” trong hồ sơ bài học, rồi chọn “Lưu dưới dạng PDF”. Hoặc bấm “In phiếu / KHBD” ở từng bài bên dưới."}</p></div></div><h2 class="sr">${ok ? "Từng bài" : "Các bài học"}</h2>
+  main.innerHTML = `<div class="phead"><div>${ok ? `<span class="eyebrow">Tải về, in ấn</span>` : ""}<h1>${ok ? "Bài giảng PowerPoint và Kế hoạch bài dạy" : "Tải về, in ấn"}</h1><p>${ok ? esc(STALE) + " Gói .ZIP của từng bài gồm bài giảng, phiếu học tập và kế hoạch bài dạy (.html, mở bằng trình duyệt hoặc Word)." : "Bản ứng dụng này không kèm thư mục tệp soạn sẵn (hoc-lieu/). Mỗi bài vẫn in được phiếu học tập và kế hoạch bài dạy đã cập nhật số liệu Quảng Trị ${esc(NHAN_SL())}: mở bài → nút “In / Lưu PDF” trong hồ sơ bài học, rồi chọn “Lưu dưới dạng PDF”. Hoặc bấm “In phiếu / KHBD” ở từng bài bên dưới."}</p></div></div><h2 class="sr">${ok ? "Từng bài" : "Các bài học"}</h2>
     ${ok && D.files.all ? `<section class="box" style="margin-bottom:18px"><h2 style="margin-top:0">Tải trọn bộ</h2><div class="row">${dlButtons("all", ["zip"])}</div><p class="src" style="font-style:normal">${D.files.all && D.files.all.zip ? `Tệp .zip gồm ${D.lessons.length} bài giảng PowerPoint (${D.lessons.reduce((a, L) => a + L.tiet, 0)} tiết, mỗi tiết 45 phút).` : ""}</p><div data-out></div></section>` : ""}
     ${GR.map((g) => { const R = D.review.find((r) => r.g === g); return `<section class="tv-g" style="--gc:${GC[g]}"><div class="tv-gh"><span class="gdot" aria-hidden="true"></span><h2>Lớp ${g}</h2><small>${esc(R ? R.book + " · " + R.ch : "")}</small></div><div class="tv-list">${lessonsOf(g).map(card).join("")}</div><div data-out style="margin-top:8px"></div></section>`; }).join("")}`;
   $$("section", main).forEach((s) => { const o = $("[data-out]", s); if (o) bindDl(s, o); });
@@ -6644,14 +6685,14 @@ PAGES.phaply = (main) => {
       <li>Đánh giá thường xuyên theo Thông tư 22/2021/TT-BGDĐT: rubric 4 mức Tốt, Khá, Đạt, Chưa đạt ở từng bài.</li>
       <li>Năng lực số: Thông tư 02/2025/TT-BGDĐT, Phụ lục 1 Công văn 3456/BGDĐT-GDPT (dữ liệu số, bảng tính, mô phỏng ngẫu nhiên).</li>
       <li>Năng lực AI: Quyết định 2422/QĐ-BGDĐT, Công văn 5588/BGDĐT-GDPT (thiên lệch dữ liệu, kiểm chứng kết quả AI, dùng AI phân tích dữ liệu).</li></ul></section>
-    <section class="box"><h2>Địa giới hành chính sau 01/7/2025 · số liệu 2025–2026</h2><p>${esc(D.qt.note)}</p><p>Bài tập rút thăm 8 phường (Toán 6, 7, 8) và bốc thăm 78 xã, phường, đặc khu (Toán 8, Bài 31; trang <a href="#solieu">Quảng Trị trong số liệu</a>) dùng địa giới mới.</p>${srcLine(QTS("dvhc2026"))}</section>
+    <section class="box"><h2>Địa giới hành chính sau 01/7/2025 · số liệu ${esc(NHAN_SL())}</h2><p>${esc(D.qt.note)}</p><p>Bài tập rút thăm 8 phường (Toán 6, 7, 8) và bốc thăm 78 xã, phường, đặc khu (Toán 8, Bài 31; trang <a href="#solieu">Quảng Trị trong số liệu</a>) dùng địa giới mới.</p>${srcLine(QTS("dvhc2026"))}</section>
   </div>`;
   $("[data-wipe]", main).onclick = () => { let n = 0; try { Object.keys(localStorage).filter((k) => k.indexOf(SKEY) === 0 || k.indexOf("lpe.") === 0 || k === LOC_KEY).forEach((k) => { localStorage.removeItem(k); n++; }); } catch (e) { /* trình duyệt chặn lưu trữ */ } $("[data-out]", main).innerHTML = note(`Đã xóa ${n} mục lưu trên trình duyệt này.`, "ok"); toast("Đã xóa dữ liệu lưu trên trình duyệt."); };
 };
 /* ---------- chân trang ---------- */
 $("#foot").innerHTML = `<details class="fdet"><summary>Giới thiệu · Dữ liệu và bản quyền · Nguồn số liệu</summary><div class="fin"><div><h2>LocaStatEdu Xác suất lớp 6 Địa phương</h2><p>Học liệu mạch Xác suất Toán 6 theo Chương trình GDPT 2018 (TT 32/2018/TT-BGDĐT) và SGK Kết nối tri thức với cuộc sống, dùng thống nhất từ năm học 2026 – 2027 (QĐ 3588/QĐ-BGDĐT). Dành cho giáo viên soạn bài, dạy trên lớp và ra đề; tóm lược SGK chỉ để tra cứu.</p></div>
 <div><h2>Dữ liệu cá nhân và bản quyền</h2><p>Không thu thập dữ liệu cá nhân của học sinh; lựa chọn chỉ lưu trên trình duyệt (Luật 91/2025/QH15, NĐ 356/2025/NĐ-CP). Nội dung SGK thuộc bản quyền NXB Giáo dục Việt Nam. <a href="#phaply">Xem chi tiết</a>.</p></div>
-<div><h2>Số liệu, văn bản</h2><p>Niên giám Thống kê tỉnh Quảng Trị 2025, báo cáo KT-XH năm 2025 và 6 tháng 2026 – <a href="${esc(D.srcs.ng25.u)}" target="_blank" rel="noopener">quangtri.gov.vn</a>, <a href="${esc(D.srcs.ktxh25.u)}" target="_blank" rel="noopener">thongkequangtri.nso.gov.vn</a>; QCVN 02:2022/BXD – <a href="${esc(D.qcvn)}" target="_blank" rel="noopener">datafiles.chinhphu.vn</a>; đơn vị hành chính từ 01/7/2025 (NQ 202/2025/QH15, NQ 1680/NQ-UBTVQH15). CV 5512, TT 22/2021, TT 02/2025 + CV 3456, QĐ 2422 + CV 5588. <a href="#solieu">Xem tất cả nguồn</a>.</p></div></div></details>`;
+<div><h2>Số liệu, văn bản</h2><p>${esc(D.qt.nguonChu || "Niên giám Thống kê tỉnh Quảng Trị 2025, báo cáo KT-XH năm 2025 và 6 tháng 2026")} – <a href="${esc(D.srcs.ng25.u)}" target="_blank" rel="noopener">quangtri.gov.vn</a>, <a href="${esc(D.srcs.ktxh25.u)}" target="_blank" rel="noopener">thongkequangtri.nso.gov.vn</a>; QCVN 02:2022/BXD – <a href="${esc(D.qcvn)}" target="_blank" rel="noopener">datafiles.chinhphu.vn</a>; đơn vị hành chính từ 01/7/2025 (NQ 202/2025/QH15, NQ 1680/NQ-UBTVQH15). CV 5512, TT 22/2021, TT 02/2025 + CV 3456, QĐ 2422 + CV 5588. <a href="#solieu">Xem tất cả nguồn</a>.</p></div></div></details>`;
 
 /* ===================== TỰ NHẬP SỐ LIỆU – XEM KẾT QUẢ ===================== */
 const NHAP_MODES = [["tn", "Xác suất thực nghiệm (kết quả quan sát)"], ["ts", "Xác suất bằng tỉ số (số lượng từng loại)"], ["kg", "Kết quả có thể của hai bước"], ["dd", "Ước lượng và dự báo"], ["qt", "Số liệu Quảng Trị"]];
@@ -6690,7 +6731,7 @@ PAGES.nhap = (main) => {
       }
     },
     ts() {
-      const EX = [["Túi kẹo SGK Toán 8 (tr. 63)", { ts: "Sữa: 7\nChanh: 4\nDừa: 6\nBạc hà: 3", tsSel: ["Sữa"] }], ["Bi 8 đỏ, 5 xanh, 4 vàng", { ts: "Đỏ: 8\nXanh: 5\nVàng: 4", tsSel: ["Đỏ"] }], ["Học sinh Quảng Trị 2025 – 2026", { ts: "Tiểu học: 156572\nTHCS: 122096\nTHPT: 57727", tsSel: ["THCS"] }]];
+      const EX = [["Túi kẹo SGK Toán 8 (tr. 63)", { ts: "Sữa: 7\nChanh: 4\nDừa: 6\nBạc hà: 3", tsSel: ["Sữa"] }], ["Bi 8 đỏ, 5 xanh, 4 vàng", { ts: "Đỏ: 8\nXanh: 5\nVàng: 4", tsSel: ["Đỏ"] }], ["Học sinh Quảng Trị " + KY(QTS("hocsinh")), { ts: QTS("hocsinh").cats.map((c, i) => c + ": " + QTS("hocsinh").v[i]).join("\n"), tsSel: ["THCS"] }]];
       IN.innerHTML = `<label class="f" for="n-ts">Mỗi dòng: “loại: số lượng” (các đối tượng giống nhau, chọn ngẫu nhiên một đối tượng)</label><textarea id="n-ts" data-k="ts" style="min-height:140px"></textarea>${ex(EX)}<p class="src">Mỗi đối tượng là một kết quả có thể; vì chọn ngẫu nhiên nên các kết quả đồng khả năng.</p>`;
       bindEx(EX); bindAll(calc);
       function calc() {
@@ -6741,7 +6782,7 @@ PAGES.nhap = (main) => {
         const s = QTS(S.qtset) || QTS("phuong"); if (S.qtset !== s.id) { S.qtset = s.id; save(); $("#n-qt", IN).value = s.id; }
         $("[data-qtsrc]", IN).innerHTML = srcLine(s) + `<p class="src" style="font-style:normal">${esc(s.dung)}</p>`;
         const sel = new Set((S.qtSel || {})[s.id] || [s.cats[0]]);
-        const DOI = { hocsinh: "học sinh phổ thông (năm học 2025 – 2026)", giaovien: "giáo viên (năm học 2025 – 2026)", hsg12: "thí sinh dự thi học sinh giỏi lớp 12 cấp tỉnh (năm học 2025 – 2026)", hsgqg: "học sinh dự thi học sinh giỏi quốc gia (năm học 2025 – 2026)", dulich: "lượt khách lưu trú năm 2025 (đơn vị: nghìn lượt)", dvhc2026: "đơn vị hành chính cấp xã" };
+        const DOI = { hocsinh: `học sinh phổ thông (năm học ${KY(QTS("hocsinh"))})`, giaovien: `giáo viên (năm học ${KY(QTS("giaovien"))})`, hsg12: `thí sinh dự thi học sinh giỏi lớp 12 cấp tỉnh (năm học ${KY(QTS("hsg12"))})`, hsgqg: `học sinh dự thi học sinh giỏi quốc gia (năm học ${KY(QTS("hsgqg"))})`, dulich: `lượt khách lưu trú năm ${KY(QTS("dulich"), "2025")} (đơn vị: nghìn lượt)`, dvhc2026: "đơn vị hành chính cấp xã" };
         const chk = (cats) => `<div class="ev-list">${cats.map((c) => `<label><input type="checkbox" value="${esc(c)}" ${sel.has(c) ? "checked" : ""}> ${esc(c)}</label>`).join("")}</div>`;
         let body = "";
         if (s.days) {
@@ -6757,7 +6798,7 @@ PAGES.nhap = (main) => {
           const tot = s.v[4], cats = [["Nam", 0], ["Nữ", 1], ["Thành thị", 2], ["Nông thôn", 3]];
           const g1 = cats.slice(0, 2).filter(([c]) => sel.has(c)), g2 = cats.slice(2).filter(([c]) => sel.has(c));
           const k1 = g1.reduce((a, [, i]) => a + s.v[i], 0), k2 = g2.reduce((a, [, i]) => a + s.v[i], 0);
-          body = `<p>Chọn ngẫu nhiên một người dân của tỉnh (dân số trung bình năm 2025): ${vn(tot)} kết quả đồng khả năng.</p><p class="src" style="font-style:normal">Theo giới tính</p>${chk(["Nam", "Nữ"])}<div class="ok" style="margin-top:6px">P = ${mh(fr(vn(k1), vn(tot), false))} ≈ ${vn(k1 / tot, 3)} = ${pct(k1 / tot)}</div><p class="src" style="font-style:normal;margin-top:10px">Theo khu vực</p>${chk(["Thành thị", "Nông thôn"])}<div class="ok" style="margin-top:6px">P = ${mh(fr(vn(k2), vn(tot), false))} ≈ ${vn(k2 / tot, 3)} = ${pct(k2 / tot)}</div>`;
+          body = `<p>Chọn ngẫu nhiên một người dân của tỉnh (dân số trung bình năm ${KY(QTS("gioitinh"), "2025")}): ${vn(tot)} kết quả đồng khả năng.</p><p class="src" style="font-style:normal">Theo giới tính</p>${chk(["Nam", "Nữ"])}<div class="ok" style="margin-top:6px">P = ${mh(fr(vn(k1), vn(tot), false))} ≈ ${vn(k1 / tot, 3)} = ${pct(k1 / tot)}</div><p class="src" style="font-style:normal;margin-top:10px">Theo khu vực</p>${chk(["Thành thị", "Nông thôn"])}<div class="ok" style="margin-top:6px">P = ${mh(fr(vn(k2), vn(tot), false))} ≈ ${vn(k2 / tot, 3)} = ${pct(k2 / tot)}</div>`;
         } else if (s.id === "xa78") {
           const lo = S.xaLoai == null ? "P" : S.xaLoai, min = +(S.xaMin || 0);
           const I = s.cats.map((_, i) => i).filter((i) => (!lo || s.loai[i] === lo) && s.v[i] >= min * 1000);
@@ -6963,6 +7004,86 @@ Chỉ trả về JSON là một mảng, mỗi phần tử: {"de": "đề bài", 
   renderAll();
   const onCaps = () => claudeUI(); document.addEventListener("lpe-caps", onCaps); CLEANUP.push(() => document.removeEventListener("lpe-caps", onCaps));
 };
+
+/* ---------- số liệu tự cập nhật ----------
+   Mỗi lần mở web, đọc tệp so-lieu.json đặt cạnh trang. Chỉ nhận bộ số liệu hợp lệ và có nguồn;
+   lỗi mạng hoặc tệp hỏng thì giữ nguyên số liệu cài sẵn. Khí hậu (QCVN) và địa giới không đổi qua tệp này. */
+const SL_CHO = ["phuong", "xa78", "gioitinh", "hocsinh", "giaovien", "chuanqg", "hsg12", "hsgqg", "dulich"];
+const slHopLe = (cu, moi) => {
+  const so = (a) => Array.isArray(a) && a.length === cu.cats.length && a.every((x) => typeof x === "number" && isFinite(x) && x >= 0);
+  if (!cu || !moi || !Array.isArray(moi.cats) || moi.cats.join("|") !== cu.cats.join("|") || !so(moi.v)) return false;
+  if (cu.n && !(so(moi.n) && moi.n.every((x, i) => x >= moi.v[i] && x > 0))) return false;
+  if (cu.dt && !so(moi.dt)) return false;
+  if (!moi.ten || !moi.ky || !moi.src || !moi.src.t || !/^https:\/\//.test(moi.src.u || "")) return false;
+  const tong = moi.v.reduce((a, b) => a + b, 0);
+  if (!(tong > 0)) return false;
+  if (cu.tong != null && !(Math.abs(moi.tong - tong) <= Math.max(0.11, cu.id === "xa78" ? tong * 0.001 : 0))) return false;
+  if (cu.id === "gioitinh" && moi.v[0] + moi.v[1] !== moi.v[4]) return false;
+  return true;
+};
+/* đề, đáp án, lời giải Toán 6 tính lại từ số liệu */
+const slBaiHoc = () => {
+  const [A, B, C] = ["6-b42", "6-b43", "6-on"].map((id) => D.lessons.find((l) => l.id === id));
+  const P = QTS("phuong"), ng = P.ng || "Niên giám Thống kê tỉnh Quảng Trị 2025", tr = P.tr || "tr. 77", nam = KY(P, "2025");
+  const ds = (t) => P.v[P.cats.indexOf(t)], S = P.cats.map((c, i) => [c, P.v[i]]).sort((a, b) => b[1] - a[1]), T = S.filter((x) => x[1] > 40000), ten = T.map((x) => x[0]);
+  const hoac = ten.length > 1 ? ten.slice(0, -1).join(", ") + " hoặc " + ten[ten.length - 1] : ten[0] || "không phường nào";
+  const dt = ds("Đồng Thuận"), bd = ds("Ba Đồn"), bdCo = bd > 40000;
+  A.hd[4].nd = A.hd[4].nd.replace(/\(dân số trung bình[^)]*\)/, `(dân số trung bình năm ${nam} theo ${ng})`);
+  A.hd[4].b[0][0] = A.hd[4].b[0][0].replace(/bảng dân số năm [^(]* của 8 phường \([^)]*\)/, `bảng dân số năm ${nam} của 8 phường (ghi rõ nguồn: ${ng}, ${tr})`);
+  A.hd[4].dk[1] = `Sự kiện “dân số trên 40 nghìn người” xảy ra khi chọn ${hoac}; ${dt > 40000 ? "có" : "không"} xảy ra khi chọn Đồng Thuận (${vn(dt)} người).`;
+  A.phieu[2].cau[0] = `Bảng dân số trung bình năm ${nam} của 8 phường (người): ${P.cats.map((c, i) => `${c} ${vn(P.v[i])}`).join("; ")}. (Nguồn: ${ng}, ${tr}${P.soBo === false ? "" : "; số sơ bộ"}.)`;
+  A.qt[0].giai[1] = T.length ? T.map((x) => `${x[0]} (${vn(x[1])} người)`).join(", ") + "." : "Không có kết quả nào.";
+  A.qt[0].giai[2] = bdCo ? `Có xảy ra vì phường Ba Đồn có ${vn(bd)} người, nhiều hơn 40 000 người.` : `Không xảy ra vì phường Ba Đồn có ${vn(bd)} người, ít hơn 40 000 người.`;
+  A.slides[9].a = (ten.join(", ") || "Không có kết quả nào") + ".";
+  A.slides[9].n = `Nhấn mạnh nguồn số liệu chính thống: ${ng}, ${tr}.`;
+  A.game.tf[5][1] = !bdCo; A.game.tf[5][2] = `Phường Ba Đồn có ${vn(bd)} người (${ng}).`;
+  const Q = QTS("hsgqg"), k = Q.v[0], n = Q.tong, r = n - k, x2 = (a, b) => `${frFull(a, b)} ≈ ${vn(a / b, 2)}`;
+  B.tn[5].q = `Năm học ${KY(Q)}, tỉnh Quảng Trị có ${vn(n)} học sinh dự thi chọn học sinh giỏi quốc gia THPT, ${vn(k)} học sinh đạt giải. Xác suất thực nghiệm của sự kiện “học sinh dự thi đạt giải” là`;
+  B.tn[5].o = [fr(k, r, false), fr(k === r ? k + 1 : r, n, false), fr(k, n, false), fr(n, k, false)]; B.tn[5].a = 2;
+  B.tn[5].gt = `Số lần sự kiện xảy ra : tổng số lần = ${x2(k, n)}.`;
+  B.qt[2].de = `Năm học ${KY(Q)}, tỉnh Quảng Trị có ${vn(n)} học sinh dự thi chọn học sinh giỏi quốc gia THPT, trong đó ${vn(k)} học sinh đạt giải.`;
+  B.qt[2].giai = [`${x2(k, n)}.`, `${vn(n)} − ${vn(k)} = ${vn(r)} học sinh; ${x2(r, n)}.`];
+  B.game.pairs[3] = [`${vn(n)} học sinh thi học sinh giỏi quốc gia, ${vn(k)} em đạt giải`, fr(k, n, false)];
+  const H = QTS("hsg12"), N = H.tong, g = N - H.v[4], n1 = H.v[0], bc = H.bc || "Báo cáo Tình hình kinh tế – xã hội quý IV và năm 2025, Thống kê tỉnh Quảng Trị";
+  const f1 = `${frFull(g, N)} ≈ ${vn(g / N, 2)}`, f2 = `${frFull(n1, N)} ≈ ${vn(n1 / N, 3)}`;
+  B.qt[1].de = `Năm học ${KY(H)}, kì thi chọn học sinh giỏi lớp 12 cấp tỉnh của tỉnh Quảng Trị có ${vn(N)} thí sinh dự thi, trong đó ${vn(g)} thí sinh đạt giải và ${vn(n1)} thí sinh đạt giải Nhất.`;
+  B.qt[1].giai = [`${f1}.`, `${f2}; sự kiện “đạt giải Nhất” ít xảy ra hơn nhiều.`];
+  C.hd[4].nd = C.hd[4].nd.replace(/cấp tỉnh năm học .*? thí sinh đạt giải/, `cấp tỉnh năm học ${KY(H)}: ${vn(g)}/${vn(N)} thí sinh đạt giải`);
+  C.hd[4].dk[1] = `Thí sinh đạt giải học sinh giỏi lớp 12: ${f1}.`;
+  C.qt[1].de = `Kì thi chọn học sinh giỏi lớp 12 cấp tỉnh năm học ${KY(H)} có ${vn(N)} thí sinh dự thi, ${vn(g)} thí sinh đạt giải, trong đó ${vn(n1)} giải Nhất (${bc}).`;
+  C.qt[1].giai = [`${f1}.`, `${f2}.`];
+};
+const slApDung = (J) => {
+  if (!J || typeof J !== "object" || !J.sets || typeof J.sets !== "object") return 0;
+  const nhan = [], bo = [], M = J.sets;
+  for (const id of SL_CHO) { const cu = QTS(id), moi = M[id]; if (!moi) continue; if (slHopLe(cu, moi)) nhan.push([cu, moi]); else bo.push(id); }
+  /* dân số 8 phường phải khớp bảng 78 đơn vị; lệch thì không nhận cả hai */
+  const lay = (id) => (nhan.find((x) => x[0].id === id) || [null, QTS(id)])[1], ph = lay("phuong"), xa = lay("xa78");
+  if (!ph.cats.every((c, i) => xa.v[xa.cats.indexOf("Phường " + c) < 0 ? xa.cats.indexOf(c) : xa.cats.indexOf("Phường " + c)] === ph.v[i])) { for (let i = nhan.length - 1; i >= 0; i--) if (["phuong", "xa78"].includes(nhan[i][0].id)) { bo.push(nhan[i][0].id); nhan.splice(i, 1); } }
+  let doi = 0;
+  nhan.forEach(([cu, moi]) => { const a = JSON.stringify([cu.v, cu.n, cu.ten, cu.src, cu.ghi]); ["ten", "v", "n", "dt", "tong", "ky", "ghi", "src", "ng", "tr", "soBo", "bc"].forEach((k) => { if (moi[k] !== undefined) cu[k] = moi[k]; }); if (a !== JSON.stringify([cu.v, cu.n, cu.ten, cu.src, cu.ghi])) doi++; });
+  if (J.hue && typeof J.hue === "object") LOC_HUE_SETS.forEach((cu) => { const moi = J.hue[cu.id]; if (moi && moi.ctx && moi.nguon && slHopLe(cu, moi)) { const a = JSON.stringify(cu.v) + cu.ctx; ["ten", "v", "tong", "ctx", "nguon", "ghi", "src"].forEach((k) => { if (moi[k] !== undefined) cu[k] = moi[k]; }); if (a !== JSON.stringify(cu.v) + cu.ctx) doi++; } else if (moi) bo.push("hue." + cu.id); });
+  if (bo.length) console.warn("so-lieu.json: bỏ qua bộ chưa hợp lệ:", bo.join(", "));
+  const chu = (x) => typeof x === "string" && x.length > 0 && x.length < 900;
+  if (!bo.length) { ["nhan", "note", "danso2", "soBo", "nguonChu"].forEach((k) => { if (chu(J[k])) D.qt[k] = J[k]; }); if (J.srcs) Object.keys(J.srcs).forEach((k) => { const v = J.srcs[k]; if (D.srcs[k] && v && chu(v.t) && chu(v.ngan) && /^https:\/\//.test(v.u || "")) D.srcs[k] = v; }); }
+  if (chu(J.ngay) && !bo.length) D.qt.ngay = J.ngay;
+  if (doi) {
+    const K = D.qt.kpi, G = QTS("gioitinh"), hs = QTS("hocsinh");
+    K[0].v = vn(G.v[4]); K[0].t = `người – dân số trung bình năm ${KY(G, "2025")}`; K[3].v = vn(hs.tong); K[3].t = `học sinh phổ thông năm học ${KY(hs)}`;
+    slBaiHoc(); LOC_QT_C = null; locReset();
+  }
+  return doi;
+};
+let slCham = false; ["pointerdown", "keydown"].forEach((e) => window.addEventListener(e, () => { slCham = true; }, { once: true, capture: true }));
+(async () => {
+  if (window.claude || !/^https?:$/.test(location.protocol)) return;
+  try {
+    const r = await fetch("so-lieu.json", { cache: "no-cache" }); if (!r.ok) return;
+    const doi = slApDung(await r.json()), b = $("[data-bansl]"); if (b) b.textContent = BAN_SL();
+    if (!doi) return;
+    if (!slCham) route(); else toast("Đã có số liệu mới – chuyển trang để xem.");
+  } catch (e) { /* mất mạng hoặc tệp hỏng: dùng số liệu cài sẵn */ }
+})();
 
 route();
 filesCheck.then((ok) => { if (ok && /^#?(bai-|taive)/.test(location.hash)) route(); });
